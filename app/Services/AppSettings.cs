@@ -26,7 +26,9 @@ public sealed class AppSettings
     public bool IsLoopback => InputKind == "loopback" || (InputKind is null && LoopbackDeviceIndex is not null);
 
     [JsonIgnore]
-    public AudioInputTarget InputTarget => new(IsLoopback ? "loopback" : "microphone",
+    public AudioInputTarget InputTarget => InputKind == "combined"
+        ? new("combined", null, null, null, true)
+        : new(IsLoopback ? "loopback" : "microphone",
         InputEndpointId, IsLoopback ? LoopbackDeviceName : DeviceName,
         IsLoopback ? LoopbackDeviceIndex : DeviceIndex,
         FollowWindowsDefault ?? (DeviceIndex is null && LoopbackDeviceIndex is null && InputEndpointId is null));

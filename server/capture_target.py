@@ -29,8 +29,8 @@ class AudioTarget:
 
     @classmethod
     def from_dict(cls, value):
-        if not isinstance(value, dict) or value.get("kind", "microphone") not in ("microphone", "loopback"):
-            raise ValueError("Choose a microphone or system audio input.")
+        if not isinstance(value, dict) or value.get("kind", "microphone") not in ("microphone", "loopback", "combined"):
+            raise ValueError("Choose a microphone, system audio, or both.")
         for field in ("endpoint_id", "name"):
             if value.get(field) is not None and (not isinstance(value[field], str) or len(value[field]) > 1024):
                 raise ValueError("Invalid input selection.")
@@ -39,11 +39,17 @@ class AudioTarget:
             raise ValueError("Invalid input selection.")
         if not isinstance(value.get("follow_default", False), bool):
             raise ValueError("Invalid input selection.")
+        if value.get("kind") == "combined":
+            if any(value.get(key) is not None for key in ("endpoint_id", "name", "index")):
+                raise ValueError("Combined capture follows the default input and output.")
+            return cls("combined", follow_default=True)
         return cls(**{field: value[field] for field in cls.__dataclass_fields__ if field in value})
 
     @classmethod
     def from_settings(cls, settings):
         kind = settings.input_kind or ("loopback" if settings.loopback_device is not None else "microphone")
+        if kind == "combined":
+            return cls("combined", follow_default=True)
         index = settings.loopback_device if kind == "loopback" else settings.input_device
         return cls(kind, settings.input_endpoint_id, settings.input_device_name, index,
                    settings.follow_default_input or
@@ -53,6 +59,8 @@ class AudioTarget:
         return asdict(self)
 
     def resolve(self, devices, legacy_devices=None):
+        if self.kind == "combined":
+            raise ValueError("Resolve the two default audio endpoints separately.")
         candidates = [d for d in devices if bool(d.get("loopback")) == (self.kind == "loopback")]
         if self.follow_default:
             flag = "is_default_output" if self.kind == "loopback" else "is_default_input"

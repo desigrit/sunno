@@ -22,7 +22,7 @@ namespace Sunno;
 
 /// <summary>A microphone the backend can capture from.</summary>
 public sealed record AudioDevice(int Index, string Name, string HostApi, bool Loopback = false,
-                                 bool IsDefault = false, string? EndpointId = null, bool FollowDefault = false);
+                                 bool IsDefault = false, string? EndpointId = null);
 
 /// <summary>A model shown in first-run setup.</summary>
 public sealed record ModelChoice(string Id, string Name, string Detail, int ApproxMb, bool Available,
@@ -1279,6 +1279,8 @@ public sealed partial class MainWindow : Window, System.ComponentModel.INotifyPr
             // event exists to make safe, and by here we are off the Loaded path.
             _micStatus = MicrophoneAccess.Check();
             ApplyMicrophoneStatus(_micStatus);
+            if (_micGranted && _captureWanted && _settings.InputTarget.Kind == "combined")
+                _ = _client.StartCaptureAsync();
         });
 
     /// <summary>
@@ -1332,7 +1334,16 @@ public sealed partial class MainWindow : Window, System.ComponentModel.INotifyPr
         }
 
         _micGranted = false;
-        if ((_pendingInputTarget ?? _settings.InputTarget).Kind == "loopback")
+        var kind = (_pendingInputTarget ?? _settings.InputTarget).Kind;
+        if (kind == "combined" && _connected && _running && !_startedPaused && !_backendFatal)
+        {
+            ShowInputNotice("Microphone access is off",
+                "System audio can still be captioned. Allow microphone access in Windows Settings to capture both.", true);
+            _inputRecoveryAction = false;
+            MicActionLink.Content = "Open Settings";
+            return;
+        }
+        if (kind == "loopback")
         {
             _micProblem = false;
             TryStartCapture();
@@ -1687,7 +1698,7 @@ public sealed partial class MainWindow : Window, System.ComponentModel.INotifyPr
         _engineReadyThisSession = false;
         _minimumClientSession = _client.SessionId + 1;
         _startedPaused = !_captureWanted ||
-            ((_pendingInputTarget ?? _settings.InputTarget).Kind == "microphone" && (!_micGranted || _micDeclined));
+            ((_pendingInputTarget ?? _settings.InputTarget).Kind != "loopback" && (!_micGranted || _micDeclined));
         _awaitingSwitchReconnect = true;
         // Deliberately reviving the engine, so it is no longer dead. Left set, this would
         // outlive the failure it described: the new process's own status frames are ignored
@@ -2663,6 +2674,7 @@ public sealed partial class MainWindow : Window, System.ComponentModel.INotifyPr
                 group.Add(new DeviceEntry(d with { Name = label }, key, d.Name.Length));
             }
 
+            AddDefaultChoice("combined");
             AddDeviceGroup("Input Device - Microphone", mics);
             AddDeviceGroup("Input Device - System Audio", speakers, loopback: true);
             SelectActiveDevice();
@@ -2768,16 +2780,16 @@ public sealed partial class MainWindow : Window, System.ComponentModel.INotifyPr
     private void SelectActiveDevice()
     {
         var target = _pendingInputTarget ?? _settings.InputTarget;
-        var items = DevicePicker.Items.OfType<ComboBoxItem>()
-            .Where(item => item.Tag is DeviceEntry entry
-                && entry.Device.Loopback == (target.Kind == "loopback")).ToList();
-        var selected = items.FirstOrDefault(item => item.Tag is DeviceEntry entry &&
-            (target.FollowDefault ? entry.Device.FollowDefault
-                : target.EndpointId is not null ? entry.Device.EndpointId == target.EndpointId
-                : target.Name is not null && DeviceKey(entry.Device.Name) == DeviceKey(target.Name)));
+        var items = DevicePicker.Items.OfType<ComboBoxItem>();
+        var selected = target.FollowDefault
+            ? items.FirstOrDefault(item => item.Tag is AudioInputTarget choice && choice.Kind == target.Kind)
+            : items.FirstOrDefault(item => item.Tag is DeviceEntry entry
+                && entry.Device.Loopback == (target.Kind == "loopback")
+                && (target.EndpointId is not null ? entry.Device.EndpointId == target.EndpointId
+                    : target.Name is not null && DeviceKey(entry.Device.Name) == DeviceKey(target.Name)));
         DevicePicker.SelectedItem = selected;
         ToolTipService.SetToolTip(DevicePicker, target.FollowDefault
-            ? (target.Kind == "loopback" ? "Windows default (Output)" : "Windows default (Input)")
+            ? DefaultChoiceLabel(target.Kind)
                 + (target.Name is null ? "" : $": {CleanDeviceName(target.Name)}")
             : selected is ComboBoxItem { Tag: DeviceEntry entry } ? entry.Device.Name
             : "The selected input is unavailable. Sunno will reconnect when it returns.");
@@ -2788,6 +2800,25 @@ public sealed partial class MainWindow : Window, System.ComponentModel.INotifyPr
         _suppressDeviceEvent = true;
         try { SelectActiveDevice(); }
         finally { _suppressDeviceEvent = false; }
+    }
+
+    private static string DefaultChoiceLabel(string kind) => kind switch
+    {
+        "combined" => "Windows default (Input + Output)",
+        "loopback" => "Windows default (Output)",
+        _ => "Windows default (Input)",
+    };
+
+    private void AddDefaultChoice(string kind)
+    {
+        var item = new ComboBoxItem
+        {
+            Content = DefaultChoiceLabel(kind),
+            Tag = new AudioInputTarget(kind, null, null, null, true),
+        };
+        if (kind == "combined")
+            ToolTipService.SetToolTip(item, "Caption the default microphone and playback device together.");
+        DevicePicker.Items.Add(item);
     }
 
     private void AddDeviceGroup(string header, List<DeviceEntry> group, bool loopback = false)
@@ -2801,13 +2832,7 @@ public sealed partial class MainWindow : Window, System.ComponentModel.INotifyPr
             FontSize = 11,
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
         });
-        DevicePicker.Items.Add(new ComboBoxItem
-        {
-            Content = loopback ? "Windows default (Output)" : "Windows default (Input)",
-            Tag = new DeviceEntry(new AudioDevice(-1,
-                loopback ? "Windows default (Output)" : "Windows default (Input)",
-                "Windows WASAPI", loopback, true, null, true), "", 0),
-        });
+        AddDefaultChoice(loopback ? "loopback" : "microphone");
 
         var duplicates = group.GroupBy(entry => entry.Device.Name, StringComparer.OrdinalIgnoreCase)
             .Where(entries => entries.Count() > 1).Select(entries => entries.Key)
@@ -2922,14 +2947,18 @@ public sealed partial class MainWindow : Window, System.ComponentModel.INotifyPr
     private async void OnDeviceChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_suppressDeviceEvent) return;
-        if (DevicePicker.SelectedItem is not ComboBoxItem { Tag: DeviceEntry entry }) return;
-        var device = entry.Device;
+        var target = (DevicePicker.SelectedItem as ComboBoxItem)?.Tag switch
+        {
+            AudioInputTarget choice => choice,
+            DeviceEntry entry => new AudioInputTarget(entry.Device.Loopback ? "loopback" : "microphone",
+                entry.Device.EndpointId, entry.Device.Name, entry.Device.Index, false),
+            _ => null,
+        };
+        if (target is null) return;
         ClearDeviceNotice();
         ClearInputNotice();
         _failedInputTarget = null;
-        _pendingInputTarget = new AudioInputTarget(device.Loopback ? "loopback" : "microphone",
-            device.EndpointId, device.FollowDefault ? null : device.Name,
-            device.FollowDefault ? null : device.Index, device.FollowDefault);
+        _pendingInputTarget = target;
         _inputRequestId = Guid.NewGuid().ToString("N");
         _inputSwitching = true;
         SetDeviceBusy(true);
@@ -2986,7 +3015,7 @@ public sealed partial class MainWindow : Window, System.ComponentModel.INotifyPr
         }
         _inputSwitching = state.State is "switching" or "recovering" or "waiting";
         SetDeviceBusy(_inputSwitching);
-        if (!state.Wanted && _captureWanted && !_micGranted && state.Target?.Kind == "microphone"
+        if (!state.Wanted && _captureWanted && !_micGranted && state.Target?.Kind is ("microphone" or "combined")
             && _micStatus is AppCapabilityAccessStatus.DeniedByUser or AppCapabilityAccessStatus.DeniedBySystem
                 or AppCapabilityAccessStatus.NotDeclaredByApp)
         {
@@ -3016,11 +3045,22 @@ public sealed partial class MainWindow : Window, System.ComponentModel.INotifyPr
                         : state.Wanted ? "Sunno will resume automatically when this input is available."
                         : "Capture stays paused while Sunno checks this input."), false);
                 break;
+            case "partial":
+                _micProblem = false;
+                ShowReadyState();
+                ShowElapsed();
+                ShowInputNotice("One audio source is available", state.Message ?? "Check the default microphone and playback device.", true);
+                if (state.Code == "mic_denied")
+                {
+                    _inputRecoveryAction = false;
+                    MicActionLink.Content = "Open Settings";
+                }
+                break;
             case "blocked":
                 if (!state.Running) ShowFailedState();
                 ShowInputNotice("Audio needs your attention",
                     state.Message ?? "Choose another input or try again.", true);
-                if (state.Code == "capture_denied" && state.Target?.Kind == "microphone")
+                if (state.Code == "mic_denied" || (state.Code == "capture_denied" && state.Target?.Kind == "microphone"))
                 {
                     _inputRecoveryAction = false;
                     _micProblem = true;

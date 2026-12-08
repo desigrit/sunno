@@ -31,6 +31,12 @@ var roundTrip = JsonSerializer.Deserialize<AppSettings>(JsonSerializer.Serialize
 Check(roundTrip.IsLoopback && roundTrip.InputTarget.FollowDefault && roundTrip.LoopbackDeviceIndex is null
     && roundTrip.InputEndpointId == "stable-output", "default mode persists separately from endpoint identity");
 
+var combinedInput = new AudioInputTarget("combined", null, null, null, true);
+legacy.RememberInput(combinedInput);
+var combinedRestored = JsonSerializer.Deserialize<AppSettings>(JsonSerializer.Serialize(legacy))!;
+Check(combinedRestored.InputTarget == combinedInput && !combinedRestored.IsLoopback,
+    "combined audio persists as its own choice and clears the previous output identity");
+
 Check(new AppSettings().Appearance == AppearancePreference.System, "appearance defaults to System");
 Check(!new AppSettings().SpeakerLabelsEnabled, "experimental speaker labels are opt-in on a fresh install");
 Check(AppSettings.FromJson("{\"Model\":\"large-v3\"}")!.SpeakerLabelsEnabled,

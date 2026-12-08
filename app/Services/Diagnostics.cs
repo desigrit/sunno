@@ -70,8 +70,13 @@ public static class Diagnostics
 
         sb.AppendLine("-- Capture --");
         // Whether, never which. See the class comment.
-        var loopback = settings.LoopbackDeviceIndex is not null;
-        sb.AppendLine($"Source          {(loopback ? "system audio" : "microphone")}");
+        var source = settings.InputTarget.Kind switch
+        {
+            "combined" => "microphone and system audio",
+            "loopback" => "system audio",
+            _ => "microphone",
+        };
+        sb.AppendLine($"Source          {source}");
         sb.AppendLine($"Device chosen   {(HasDevice(settings) ? "yes" : "no, using system default")}");
         sb.AppendLine($"Device name set {(HasDeviceName(settings) ? "yes" : "no")}");
         sb.AppendLine();
