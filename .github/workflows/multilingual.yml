@@ -7,6 +7,8 @@ on:
       - 'server/**'
       - 'packaging/**'
       - 'tests/windows-ui/**'
+      - 'tests/windows/**'
+      - 'tests/test_combined_capture.py'
       - 'tests/*multilingual*.py'
       - 'tests/test_spoken_languages.py'
       - 'tests/test_local_translation.py'
@@ -26,6 +28,8 @@ jobs:
           dotnet-version: 9.0.x
       - name: Compile the native app
         run: dotnet build app/Sunno.csproj -c Release -p:Platform=x64 -r win-x64
+      - name: Check input preferences and capture recovery
+        run: dotnet run --project tests/windows/InputRecoveryTests.csproj -c Release
       - name: Exercise the native language pickers
         run: |
           dotnet build tests/windows-ui/AppearanceTests.csproj -c Release -r win-x64
@@ -71,6 +75,7 @@ jobs:
         run: python -m pip install onnxruntime-genai==0.15.2
       - if: matrix.engine == 'ct2'
         run: python -m pip install faster-whisper==1.2.1
+      - run: python tests/test_combined_capture.py
       - run: python tests/test_spoken_languages.py
       - name: Measure native speech recognition and check saved captions
         run: python tests/benchmark_multilingual.py --engine ${{ matrix.engine }} --fixtures "$env:RUNNER_TEMP/fleurs" --report report.json --download

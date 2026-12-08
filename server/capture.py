@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 
 from .capture_target import AudioTarget
+from .combined_capture import CombinedCapture, keep_recent, MAX_BUFFERED
 from .config import FRAME_SAMPLES
 from .coreaudio import CaptureError
 
@@ -24,7 +25,7 @@ class CaptureProcess:
         self.created = self.last_audio = clock()
         self.ready = self.failure = None
         self.closed = False
-        self.audio = queue.Queue(maxsize=16)
+        self.audio = queue.Queue(maxsize=MAX_BUFFERED)
         root = str(Path(__file__).resolve().parents[1])
         env = dict(os.environ)
         env["PYTHONPATH"] = root + os.pathsep + env.get("PYTHONPATH", "")
@@ -92,6 +93,9 @@ class CaptureProcess:
                     "message": "The audio input did not respond. Sunno is reconnecting."}
         return None
 
+    def keep_recent(self, count):
+        keep_recent(self.audio, count)
+
     def frame(self):
         try:
             return self.audio.get_nowait()
@@ -120,13 +124,14 @@ class CaptureProcess:
 
 class CaptureManager:
     def __init__(self, target, controller, emit, model, factory=CaptureProcess,
-                 clock=time.monotonic, default_id=None):
+                 clock=time.monotonic, default_id=None, release_old_default=False):
         self.target, self.controller, self.emit, self.model = target, controller, emit, model
         self.factory, self.clock = factory, clock
         if default_id is None:
             from .coreaudio import default_endpoint_id
             default_id = default_endpoint_id if sys.platform == "win32" else lambda kind: None
         self.default_id = default_id
+        self.release_old_default = release_old_default
         self._lock = threading.RLock()
         self.active = self.candidate = None
         self.committed = None
@@ -162,6 +167,9 @@ class CaptureManager:
 
     def retry(self):
         with self._lock:
+            for worker in (self.active, self.candidate):
+                if isinstance(worker, CombinedCapture):
+                    worker.retry()
             self._blocked = False
             self._blocked_code = None
             self._retry_at = 0
@@ -169,9 +177,13 @@ class CaptureManager:
 
     def devices_changed(self):
         with self._lock:
+            for worker in (self.active, self.candidate):
+                if isinstance(worker, CombinedCapture):
+                    worker.devices_changed()
             self._devices_changed = True
             self._retry_at = 0
-            if self._blocked_code not in ("capture_denied", "capture_dependency", "device_ambiguous"):
+            if self._blocked_code not in ("capture_denied", "mic_denied", "output_denied",
+                                          "capture_dependency", "device_ambiguous"):
                 self._blocked = False
             self._paused_revision = -1
 
@@ -180,7 +192,8 @@ class CaptureManager:
             return self._latest
 
     def _announce(self, state, *, message=None, code=None, committed=False):
-        running = self.active is not None and self.controller.is_running
+        running = (self.active is not None and self.controller.is_running
+                   and (not isinstance(self.active, CombinedCapture) or self.active.has_source))
         signature = (state, self.request_id, self.revision, self.controller.is_running,
                      running, committed, self.target, message, code)
         if signature == self._last_signature:
@@ -199,6 +212,29 @@ class CaptureManager:
                    "device": self.active.ready.name if running else None})
         # Device names and IDs belong in the local UI, never persistent diagnostics.
         print(f"[capture] {state}; attempt {self._attempts}", flush=True)
+
+    def _open(self, probe):
+        if self.target.kind != "combined":
+            return self.factory(self.target, probe=probe, clock=self.clock)
+        sources = [] if probe else [
+            CaptureManager(AudioTarget(kind, follow_default=True), self.controller, lambda _: None,
+                           self.model, self.factory, self.clock, self.default_id, release_old_default=True)
+            for kind in ("microphone", "loopback")
+        ]
+        return CombinedCapture(self.target, sources, probe, self.clock, rollback_on_failure=self.active is not None)
+
+    def _announce_active(self):
+        if isinstance(self.active, CombinedCapture) and self.active.notice:
+            code, message = self.active.notice
+            state = "partial" if self.active.has_source else "recovering"
+            self._announce(state, message=message, code=code, committed=True)
+        else:
+            self._announce("ready", committed=True)
+
+    def close(self):
+        with self._lock:
+            self._close("candidate")
+            self._close("active")
 
     def _close(self, field):
         worker = getattr(self, field)
@@ -235,7 +271,10 @@ class CaptureManager:
             wanted = self.controller.is_running
             if wanted and self.candidate is not None and self.candidate.probe:
                 self._close("candidate")
-            if self.active is not None:
+            if wanted and self.active is not None:
+                combined = isinstance(self.active, CombinedCapture)
+                previous_notice = self.active.notice if combined else None
+                had_source = combined and self.active.has_source
                 failure = self.active.poll_failure()
                 if failure:
                     self._close("active")
@@ -246,6 +285,12 @@ class CaptureManager:
                     else:
                         self._announce("recovering", message=failure.get("message"),
                                        code=failure.get("code"))
+                elif combined:
+                    if had_source and not self.active.has_source:
+                        self.session += 1
+                    if (self.active.notice != previous_notice and self.candidate is None
+                            and self._candidate_revision == self.revision):
+                        self._announce_active()
             if not wanted:
                 if self.active is not None:
                     self._close("active")
@@ -267,25 +312,29 @@ class CaptureManager:
                     return
             if self.candidate is not None and self._candidate_revision != self.revision:
                 self._close("candidate")
-            if wanted and self.active and self.target.follow_default and self.candidate is None and (
-                    self._candidate_revision == self.revision) and (
-                    self._devices_changed or self.clock() >= self._default_at):
+            if (wanted and self.active and self.target.follow_default and self.target.kind != "combined"
+                    and self.candidate is None and self._candidate_revision == self.revision
+                    and (self._devices_changed or self.clock() >= self._default_at)):
                 self._default_at = self.clock() + 2
                 self._devices_changed = False
                 try:
                     identity = self.default_id(self.target.kind)
                 except Exception:
                     identity = self.active.ready.endpoint_id
-                if identity != self.active.ready.endpoint_id and self.candidate is None:
+                if identity != self.active.ready.endpoint_id:
                     self._candidate_revision = -1
                     self._automatic = True
+                    if self.release_old_default:
+                        # The other side can keep captioning during this handover.
+                        self._close("active")
+                        self.session += 1
             if self.candidate is None:
                 if self._blocked or self.clock() < self._retry_at:
                     return
                 if wanted and self.active is not None and self._candidate_revision == self.revision:
                     return
                 try:
-                    self.candidate = self.factory(self.target, probe=not wanted, clock=self.clock)
+                    self.candidate = self._open(probe=not wanted)
                     self._candidate_revision = self.revision
                     self._announce("switching" if self.active else "recovering")
                 except CaptureError as exc:
@@ -301,6 +350,10 @@ class CaptureManager:
                     self._paused_revision = self.revision
                 self._failed(failure)
                 return
+            if (isinstance(self.candidate, CombinedCapture) and not self.active
+                    and self.candidate.ready is None and self.candidate.notice):
+                code, message = self.candidate.notice
+                self._announce("recovering", message=message, code=code)
             if self.candidate.ready is not None:
                 worker = self.candidate
                 self.target = self.committed = worker.ready
@@ -315,15 +368,11 @@ class CaptureManager:
                     if had_active:
                         # Candidate audio overlaps the source that was still captioning.
                         # Start from its freshest frame rather than replaying the overlap.
-                        for _ in range(max(0, worker.audio.qsize() - 1)):
-                            try:
-                                worker.audio.get_nowait()
-                            except queue.Empty:
-                                break
+                        worker.keep_recent(1)
                     self.active, self.candidate = worker, None
                     self.session += 1
                     self._attempts = 0
-                    self._announce("ready", committed=True)
+                    self._announce_active()
                 self._automatic = False
 
     def frames(self, session):
@@ -346,5 +395,4 @@ class CaptureManager:
                 else:
                     time.sleep(0.02)
         finally:
-            self._close("candidate")
-            self._close("active")
+            self.close()

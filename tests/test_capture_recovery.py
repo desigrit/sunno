@@ -61,6 +61,10 @@ class Worker:
         self.closed = False
         self.audio = queue.Queue()
 
+    def keep_recent(self, count):
+        from server.combined_capture import keep_recent
+        keep_recent(self.audio, count)
+
     def poll_failure(self):
         return self.failure
 
@@ -769,15 +773,18 @@ class ServerIntegrationTests(unittest.IsolatedAsyncioTestCase):
         class ReadyWorker(Worker):
             def __init__(self, selection, **kwargs):
                 super().__init__(selection, **kwargs)
-                self.ready = selection
+                self.ready = target("a", selection.kind, follow=True) if selection.follow_default else selection
             def frame(self):
                 time.sleep(.005)
                 return np.zeros(FRAME_SAMPLES, np.float32)
 
         class Manager(CaptureManager):
             def __init__(self, *args, **kwargs):
-                super().__init__(*args, factory=ReadyWorker, default_id=lambda _: "a", **kwargs)
-                managers.append(self)
+                if kwargs.get("release_old_default"):
+                    super().__init__(*args, **kwargs)
+                else:
+                    super().__init__(*args, factory=ReadyWorker, default_id=lambda _: "a", **kwargs)
+                    managers.append(self)
 
         class Pipeline:
             def __init__(self, settings, model, emit, should_run, speaker, on_audio, speaker_labels=None, languages=None):
@@ -836,6 +843,11 @@ class ServerIntegrationTests(unittest.IsolatedAsyncioTestCase):
                                           "target": target("b").to_dict()}))
                 ready = await receive("input", request_id="switch", state="ready")
                 self.assertEqual(ready["target"]["endpoint_id"], "b")
+                await ws.send(json.dumps({"cmd": "set_input", "request_id": "both",
+                                          "target": {"kind": "combined", "follow_default": True}}))
+                combined = await receive("input", request_id="both", state="ready")
+                self.assertTrue(combined["running"])
+                self.assertEqual(combined["active"]["kind"], "combined")
                 self.assertEqual(len(pipelines), 1)
                 await ws.send(json.dumps({"cmd": "stop"}))
                 await receive("input", state="selected", wanted=False)

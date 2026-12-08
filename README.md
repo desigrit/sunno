@@ -90,8 +90,9 @@ the table at dinner, beside you in a meeting, or pass a small mic to whoever is 
   utterance ends. How quickly it arrives depends on the model and your machine.
 - **Optional speaker labels.** Choose Automatic (Experimental) to show revisable speaker
   labels, or Off for just the words. Naming people is optional.
-- **Captions your PC's audio too,** which covers video calls, YouTube, podcasts, anything coming
-  out of your speakers.
+- **Caption both sides of a call.** Choose **Windows default (Input + Output)** in the audio picker
+  to capture your microphone and PC playback in one transcript. Both follow your Windows defaults.
+  If you record, the recording includes the same mix.
 - **Handles accented speech well.** This was the whole reason for choosing Whisper large-v3 over
   faster alternatives. See [the engineering notes](docs/ENGINEERING.md#why-these-choices).
 - **Shrinks to a strip** when you only want the words, and stays on top of whatever you are
