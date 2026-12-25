@@ -1,0 +1,206 @@
+{
+  "large": {
+    "repo": "Systran/faster-whisper-large-v3",
+    "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "files": {
+      "config.json": [
+        2394,
+        "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9"
+      ],
+      "model.bin": [
+        3087284237,
+        "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1"
+      ],
+      "preprocessor_config.json": [
+        340,
+        "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+      ],
+      "tokenizer.json": [
+        2480617,
+        "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca"
+      ],
+      "vocabulary.json": [
+        1068114,
+        "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1"
+      ]
+    }
+  },
+  "turbo": {
+    "repo": "dropbox-dash/faster-whisper-large-v3-turbo",
+    "revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+    "files": {
+      "config.json": [
+        2263,
+        "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e"
+      ],
+      "model.bin": [
+        1617884929,
+        "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da"
+      ],
+      "preprocessor_config.json": [
+        340,
+        "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+      ],
+      "tokenizer.json": [
+        2710337,
+        "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd"
+      ],
+      "vocabulary.json": [
+        1068114,
+        "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1"
+      ]
+    }
+  },
+  "distil": {
+    "repo": "Systran/faster-distil-whisper-large-v3",
+    "revision": "c3058b475261292e64a0412df1d2681c06260fab",
+    "files": {
+      "config.json": [
+        2690,
+        "90c55f775cc4e0bb17293d0bf12f96557a486f20dea886fabd8e6075a3588b21"
+      ],
+      "model.bin": [
+        1512927867,
+        "b79368e19b6623813609431a6e5ee309a71506701ebc49fd7820e692dec7c5f5"
+      ],
+      "preprocessor_config.json": [
+        340,
+        "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+      ],
+      "tokenizer.json": [
+        2480617,
+        "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca"
+      ],
+      "vocabulary.json": [
+        1068114,
+        "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1"
+      ]
+    }
+  },
+  "trt-turbo": {
+    "repo": "onnx-community/whisper-large-v3-turbo",
+    "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+    "files": {
+      "onnx/encoder_model_fp16.onnx": [
+        1274342603,
+        "fdadc70836e6b028fd5e580417c312208dad073d2d01e509e2d127c1373399d8"
+      ]
+    }
+  },
+  "eou": {
+    "repo": "Younicorn/parakeet-realtime-eou-120m-v1-ONNX",
+    "revision": "bbc1f3d05dedeb456b1b018ff62f86a69edd7ffb",
+    "files": {
+      "config.json": [
+        1098,
+        "88b4e16ac2782eefd0e11e46593fe5c72d8451e34db2e9abb7bcf8956f6d8181"
+      ],
+      "mel_filters.npy": [
+        131712,
+        "df1b87e2cb35d27fa02e0b601e94299cbcbab87776be6a33f8749318a40ebabe"
+      ],
+      "onnx/decoder_joint_fp16.onnx": [
+        10678281,
+        "11b17be1a89b59ec6169e3f1d24c497b5228c022f724fb9b42b680eda5c63dbc"
+      ],
+      "onnx/encoder_fp16.onnx": [
+        230260251,
+        "1871424089c0571b2b52767d87ec143f34ba98b3beadd2613ae14ad8ac637211"
+      ],
+      "vocab.txt": [
+        6231,
+        "9a5bd01b70cd3165f44fa6e0884ee4c6f9888ba4a73e1fc6cf88c6de2cf35af5"
+      ]
+    }
+  },
+  "tdt": {
+    "repo": "istupakov/parakeet-tdt-0.6b-v2-onnx",
+    "revision": "13288b36e8b7a7e90d46f10cae60d9c5ec7b1d45",
+    "files": {
+      "config.json": [
+        221,
+        "eaab520009b972fb278a2ecdadb80661031aac7d14cda8b23b6a89eefe1ddd1c"
+      ],
+      "decoder_joint-model.fp16.onnx": [
+        35792060,
+        "4ded50ac400a360b8a31eee9ea1598799a42ca94475aa997fb58ae41cc502276"
+      ],
+      "encoder-model.fp16.onnx": [
+        1393389769,
+        "3068105720c871cf31cf00230311fb545e0382c40f9c626d5308213ca75dd4a0"
+      ],
+      "nemo128.onnx": [
+        138778,
+        "52a876971ab68a567d3654ae5790234601146ca2808381204e00fdc5b99a3c07"
+      ],
+      "vocab.txt": [
+        9384,
+        "ec182b70dd42113aff6c5372c75cac58c952443eb22322f57bbd7f53977d497d"
+      ]
+    }
+  },
+  "nemotron": {
+    "repo": "shameez/nemotron-speech-streaming-en-0.6b-onnx-560ms",
+    "revision": "d51d6107fb0ecbdbb5f192c7939d522ddbde7413",
+    "files": {
+      "config.json": [
+        1100,
+        "fee5fe78dc46e298e635aff4c623c8d72688ffcb852a56d2946132c3332f3ce6"
+      ],
+      "fp16/decoder_model.onnx": [
+        9125,
+        "416756db1f964f366b258c5288ab4cbd23f268aad08c115e67f16fdc080e495a"
+      ],
+      "fp16/decoder_model.onnx.data": [
+        17886210,
+        "21f2b240995bdbaee5deee59e2662627cb755bbb5a54e0d12024b245877e1cd3"
+      ],
+      "fp16/encoder_model.onnx": [
+        21579124,
+        "bd0962c55d47950c23b7779a0c126fbb80616f200ddeb100c9815771dc012723"
+      ],
+      "fp16/encoder_model.onnx.data": [
+        1227476992,
+        "38fd73af691ace7770ec5709ef53494d65b464dbbc7916e2c98c5b1277c53a55"
+      ],
+      "shared/filterbank.bin": [
+        131584,
+        "219cf29e906c3a1485963959bfe708f410cda746592ffe9b6800acf78436b1a5"
+      ],
+      "shared/filterbank.meta": [
+        15,
+        "5276eeb1c496eb08d06571698e44263d2dbe55fdd4ac0cf69c00b8f0ae75330f"
+      ],
+      "shared/preprocessor.config": [
+        292,
+        "b53c702c53026ed55f12be57bb1183cc7c3059d8ec246df4e23a90f52bf7467c"
+      ],
+      "shared/tokens.txt": [
+        8941,
+        "022a31dbf806b6454399afb47b07f9d8b857894132ab1a91a7db94ce77738027"
+      ]
+    }
+  },
+  "zip": {
+    "repo": "csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26",
+    "revision": "672fbf1b30579d6585301139bb363f42a0ad4a24",
+    "files": {
+      "decoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx": [
+        1307236,
+        "98da299f471e38bb4e1a8df579b8cc9122d6039576a77e357b3c60f17dd83b02"
+      ],
+      "encoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx": [
+        71083163,
+        "563fde436d16cf7607cf408cd6b30909819d03162652ef389c2450ced3f45ac1"
+      ],
+      "joiner-epoch-99-avg-1-chunk-16-left-128.int8.onnx": [
+        259335,
+        "d944208d660d67c8d72cd2acaeac971fa5ceb8c80e76c1968148846fedd6e297"
+      ],
+      "tokens.txt": [
+        5048,
+        "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb"
+      ]
+    }
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "control",
+    "name": "Whisper large-v3",
+    "engine": "large",
+    "detail": "Full English phrases on CUDA. This is the reference for the Mac comparison."
+  },
+  {
+    "id": "turbo",
+    "name": "Whisper Turbo",
+    "engine": "turbo",
+    "detail": "A shorter decoder reduces the work per word."
+  },
+  {
+    "id": "trt",
+    "name": "Turbo + TensorRT",
+    "engine": "turbo",
+    "detail": "TensorRT encodes speech on your GPU. CTranslate2 decodes the words.",
+    "trt": true
+  },
+  {
+    "id": "distil",
+    "name": "Distil-Whisper",
+    "engine": "distil",
+    "detail": "A smaller English decoder on CUDA."
+  },
+  {
+    "id": "int8",
+    "name": "Whisper · INT8",
+    "engine": "large",
+    "detail": "Use 8-bit weights with 16-bit arithmetic on CUDA.",
+    "precision": "int8_float16"
+  },
+  {
+    "id": "window",
+    "name": "Whisper · Rolling",
+    "engine": "large",
+    "detail": "Reuse overlapping drafts. Review the full phrase at the end.",
+    "rolling": true
+  },
+  {
+    "id": "nemotron",
+    "name": "Nemotron Live",
+    "engine": "nemotron",
+    "detail": "Stream 560 ms chunks through the CUDA encoder."
+  },
+  {
+    "id": "eou",
+    "name": "Parakeet Live",
+    "engine": "eou",
+    "detail": "Stream 160 ms chunks with Parakeet on CUDA."
+  },
+  {
+    "id": "tdt",
+    "name": "Parakeet TDT",
+    "engine": "tdt",
+    "detail": "Decode whole phrases with the English Parakeet model on CUDA."
+  },
+  {
+    "id": "nemotron-tdt",
+    "name": "Nemotron + TDT",
+    "engine": "nemotron",
+    "detail": "Read streaming captions while TDT checks each finished phrase.",
+    "review": "tdt"
+  },
+  {
+    "id": "nemotron-turbo",
+    "name": "Nemotron + Turbo",
+    "engine": "nemotron",
+    "detail": "Read streaming captions while Turbo checks each finished phrase.",
+    "review": "turbo"
+  },
+  {
+    "id": "nemotron-whisper",
+    "name": "Nemotron + Whisper",
+    "engine": "nemotron",
+    "detail": "Read streaming captions while Whisper large-v3 checks each finished phrase.",
+    "review": "large"
+  },
+  {
+    "id": "eou-tdt",
+    "name": "Parakeet + TDT",
+    "engine": "eou",
+    "detail": "Read streaming captions while TDT checks each finished phrase.",
+    "review": "tdt"
+  },
+  {
+    "id": "eou-turbo",
+    "name": "Parakeet + Turbo",
+    "engine": "eou",
+    "detail": "Read streaming captions while Turbo checks each finished phrase.",
+    "review": "turbo"
+  },
+  {
+    "id": "eou-whisper",
+    "name": "Parakeet + Whisper",
+    "engine": "eou",
+    "detail": "Read streaming captions while Whisper large-v3 checks each finished phrase.",
+    "review": "large"
+  },
+  {
+    "id": "zip",
+    "name": "Zipformer · CPU",
+    "engine": "zip",
+    "detail": "A low-power CPU reference for live captions."
+  },
+  {
+    "id": "zip-whisper",
+    "name": "Zipformer + Whisper",
+    "engine": "zip",
+    "detail": "Stream on the CPU while the GPU checks completed phrases.",
+    "review": "large"
+  }
+]

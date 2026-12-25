@@ -1,0 +1,143 @@
+<Window x:Class="SunnoBeta.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Sunno Beta" Height="784" Width="1030" MinWidth="786" MinHeight="565"
+ WindowStartupLocation="CenterScreen" FontFamily="Segoe UI Variable Text, Segoe UI"
+ FontSize="14" Background="{DynamicResource Surface}" Foreground="{DynamicResource Ink}"
+ UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="MinHeight" Value="34"/>
+   <Setter Property="Padding" Value="16,6"/>
+   <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+  <Style x:Key="MainAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="MinWidth" Value="100"/>
+   <Setter Property="MinHeight" Value="38"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Foreground" Value="{DynamicResource OnBrand}"/>
+   <Setter Property="Background" Value="{DynamicResource Brand}"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Background="Transparent">
+       <Border x:Name="Plate" CornerRadius="6" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+       </Border>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Plate" Property="Opacity" Value=".91"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Plate" Property="Opacity" Value=".79"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Plate" Property="Opacity" Value=".52"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="View" TargetType="RadioButton">
+   <Setter Property="Foreground" Value="{DynamicResource MutedInk}"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="RadioButton">
+      <Border x:Name="Plate" CornerRadius="5" Padding="17,6" Background="Transparent">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Plate" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Plate" Property="Background" Value="{DynamicResource Surface}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Muted" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="{DynamicResource MutedInk}"/>
+   <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+ </Window.Resources>
+ <Grid>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="248"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Grid.RowDefinitions><RowDefinition Height="66"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Border Grid.RowSpan="3" Background="{DynamicResource Side}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0"/>
+  <TextBlock x:Name="MethodsTitle" Text="Method" Margin="20,0" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="15"/>
+  <Button x:Name="All" Visibility="Collapsed" Content="All" HorizontalAlignment="Right" Margin="0,0,12,0" Padding="10,3" MinHeight="28" Click="SelectAll"/>
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="8,0,3,10">
+   <StackPanel x:Name="Choices" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+  </ScrollViewer>
+  <Border Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,1,0" Padding="20,14">
+   <TextBlock x:Name="Detail" Style="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center"/>
+  </Border>
+  <Border Grid.Column="1" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+   <DockPanel Margin="22,0" VerticalAlignment="Center" LastChildFill="False">
+    <Border Background="{DynamicResource Switch}" Padding="3" CornerRadius="7">
+     <StackPanel x:Name="Tabs" Orientation="Horizontal">
+      <RadioButton x:Name="Live" Content="_Live captions" GroupName="View" Style="{StaticResource View}" IsChecked="True" Checked="ViewChanged"/>
+      <RadioButton x:Name="Compare" Content="_Compare" GroupName="View" Style="{StaticResource View}" Checked="ViewChanged"/>
+     </StackPanel>
+    </Border>
+    <Button x:Name="Clear" DockPanel.Dock="Right" Content="Clear" IsEnabled="False" Click="ClearCaptions"/>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Column="1" Grid.Row="1" ClipToBounds="True">
+   <Grid x:Name="Listening">
+    <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" ScrollChanged="OnScroll">
+     <StackPanel x:Name="Captions" Margin="28,21,22,30" AutomationProperties.LiveSetting="Polite"/>
+    </ScrollViewer>
+    <StackPanel x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+     <Path Stroke="{DynamicResource Brand}" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+       HorizontalAlignment="Center" Data="M1 15 V23 M9 9 V29 M17 1 V37 M25 6 V32 M33 12 V26 M41 16 V22"/>
+     <TextBlock x:Name="EmptyTitle" Text="Live English captions" FontSize="21" FontWeight="SemiBold" Margin="0,17,0,6" HorizontalAlignment="Center"/>
+     <TextBlock x:Name="Hint" Text="Choose your audio source and press Start." Style="{StaticResource Muted}" HorizontalAlignment="Center"/>
+    </StackPanel>
+    <Button x:Name="Skip" Visibility="Collapsed" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,12" Content="Skip to current" Click="Jump"/>
+   </Grid>
+   <ScrollViewer x:Name="Comparing" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="32,32,32,26" MaxWidth="610" HorizontalAlignment="Left">
+     <TextBlock FontWeight="SemiBold" FontSize="26" Text="Compare methods"/>
+     <TextBlock Text="Replay the same speech at its original pace. Each method runs separately and saves its results on this PC." Style="{StaticResource Muted}" Margin="0,8,0,26"/>
+     <Grid x:Name="Settings">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="84"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="50"/><RowDefinition Height="50"/><RowDefinition Height="50"/><RowDefinition Height="50"/></Grid.RowDefinitions>
+      <TextBlock Text="Audio" VerticalAlignment="Center"/>
+      <TextBlock x:Name="Samples" Grid.Column="1" Text="Built-in clips" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" VerticalAlignment="Center"/>
+      <Button x:Name="Choose" Grid.Column="2" Content="Use interviews…" Click="ChooseAudio"/>
+      <TextBlock Grid.Row="1" Text="Methods" VerticalAlignment="Center"/>
+      <ComboBox x:Name="Preset" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" MinWidth="230" SelectedIndex="0" HorizontalAlignment="Left" VerticalAlignment="Center" SelectionChanged="PresetChanged" AutomationProperties.Name="Methods">
+       <ComboBoxItem>All available methods</ComboBoxItem><ComboBoxItem>Whisper variants</ComboBoxItem><ComboBoxItem>Streaming and review</ComboBoxItem><ComboBoxItem>CPU only</ComboBoxItem><ComboBoxItem>Custom selection</ComboBoxItem>
+      </ComboBox>
+      <TextBlock Grid.Row="2" Text="Test" VerticalAlignment="Center"/>
+      <ComboBox x:Name="Suite" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" MinWidth="186" HorizontalAlignment="Left" VerticalAlignment="Center"
+       SelectedIndex="0" SelectionChanged="Estimate" AutomationProperties.Name="Test length">
+       <ComboBoxItem>Quick</ComboBoxItem><ComboBoxItem>Full</ComboBoxItem><ComboBoxItem>Endurance</ComboBoxItem>
+      </ComboBox>
+      <CheckBox x:Name="Repeat" Grid.Row="3" Grid.ColumnSpan="3" VerticalAlignment="Center" Content="Repeat in reverse order" Checked="Estimate" Unchecked="Estimate"/>
+     </Grid>
+     <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,14,0,0" Padding="0,18,0,0">
+      <StackPanel>
+       <TextBlock x:Name="EstimateText" FontWeight="SemiBold" TextWrapping="Wrap"/>
+       <TextBlock x:Name="Space" Style="{StaticResource Muted}" Margin="0,7,0,0"/>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+   </ScrollViewer>
+  </Grid>
+  <Border Grid.Row="2" Grid.Column="1" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Padding="22,14,22,18" MinHeight="103">
+   <StackPanel>
+    <TextBlock x:Name="Status" Style="{StaticResource Muted}" Text="Ready" Margin="0,0,0,10" MaxHeight="60"/>
+    <DockPanel LastChildFill="False">
+     <ComboBox x:Name="SourceBox" MinWidth="182" SelectedIndex="0" VerticalAlignment="Center" AutomationProperties.Name="Audio source">
+      <ComboBoxItem>System audio</ComboBoxItem><ComboBoxItem>Microphone</ComboBoxItem><ComboBoxItem>Both</ComboBoxItem>
+     </ComboBox>
+     <Button x:Name="Report" Visibility="Collapsed" Content="Open report" Click="OpenReport"/>
+     <Button x:Name="Action" Style="{StaticResource MainAction}" Content="_Start" Click="Start" DockPanel.Dock="Right"/>
+     <Button x:Name="Pause" Visibility="Collapsed" Content="_Pause" Click="PauseLive" DockPanel.Dock="Right" Margin="0,0,10,0"/>
+    </DockPanel>
+   </StackPanel>
+  </Border>
+ </Grid>
+</Window>
