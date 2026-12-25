@@ -1,39 +1,68 @@
 # Sunno
 
-**Live captions for the conversation in front of you, running entirely on your own PC.**
+**Live captions for conversations, calls and videos on Windows.**
 
-[Interview benchmarks](#interview-benchmarks) · [Model guide](#speech-models) · [Whisper processing time](#whisper-processing-time) · [Mac app](https://github.com/desigrit/sunno-macos)
+Choose your microphone, the audio playing on your PC, or both.
+Once you download a speech model, captioning works offline. Your audio stays on your PC.
 
-![Sunno captioning a four person conversation, with each speaker labelled](docs/screenshot.png)
+[Install](#install) · [Mac latency](#caption-latency-on-macos) · [Model guide](#speech-models) · [Interview benchmarks](#interview-benchmarks) · [Mac app](https://github.com/desigrit/sunno-macos)
 
----
+![Sunno captioning a four-person conversation, with each speaker labelled](docs/screenshot.png)
 
 ## Why this exists
 
 I kept missing things.
 
-Not the big things. I hear those. It is the small ones that go past: the end of a sentence when
-someone turns their head, the name of the restaurant, the punchline everyone else laughs at. You
-nod along and hope nobody asks a follow up question. If you have done that, you already know why
-this app exists.
+The end of a sentence when someone turned their head.
+The name of the restaurant. The punchline everyone else laughed at. If you’ve ever nodded
+along and hoped nobody would ask a follow-up question, you know why I built Sunno.
 
-Sunno means "listen" in Hindi and Urdu.
-
-Read about the [product decisions and model judgment](#product-decisions-and-model-judgment),
-[how I worked with AI](#how-i-worked-with-ai), and [what I pushed back on](#what-i-pushed-back-on).
+Sunno means “listen” in Hindi and Urdu.
 
 ## What it does
 
-### Interview benchmarks
+- **Follow a conversation.** Read the words as people speak. Turn on speaker labels to see who said what.
+- **Caption both sides of a call.** Choose **Windows default (Input + Output)** to combine your microphone and playback in one transcript.
+- **Watch a video.** Keep a strip of captions above the video in compact mode. Adjust the text size or copy a passage.
+- **Read in another language.** Choose [Translate to](#spoken-language-and-translation) to translate each phrase as the speaker finishes it.
+- **Save a conversation.** Start a [recording](#recording) to keep the audio and a transcript with timestamps.
 
-Sunno Beta ran 17 methods on Windows and 15 on macOS. Both systems replayed the same
-18 English interview excerpts and two silence checks in real time, once per method after warm-up.
+## Caption latency on macOS
 
-**Word latency** measures the time from the end of a spoken word to its last uninterrupted
-appearance in the captions. The chart compares the ten methods tested on both systems.
-Each median includes only matches among 101 timed reference words.
+A few seconds of lag can cost me my turn to reply. With Whisper large-v3 on the [same interview clips](#interview-benchmarks),
+the median delay from the end of a spoken word to its final appearance in the captions was
+**5.5 seconds** on my M1 Max and **0.58 seconds** on my Windows PC with a Quadro RTX 8000.
+I’m testing whether a streaming model can keep up with the speaker while Whisper corrects
+mistakes without making me reread whole lines.
+
+## Speech models
+
+I started with **Whisper large-v3** for [accented speech](docs/ENGINEERING.md#why-these-choices).
+On a PC without a dedicated GPU, **Kroko** and **Zipformer** stream English on the CPU.
+Each download is under 70 MB.
+
+![Sunno model guide. Windows x64 and Apple silicon offer Whisper base through large-v3. Windows ARM64 offers base and tiny. All three support Zipformer and Kroko.](docs/benchmarks/model-guide.svg)
+
+**Kroko** adds punctuation and capitalization. **Zipformer** produces lowercase text.
+Multilingual **Whisper** models let you select a language or use **Auto** to detect it.
+
+[Model specifications and platform requirements](docs/benchmarks/README.md#model-specifications) · [Whisper processing time](#whisper-processing-time)
+
+## Interview benchmarks
+
+Sunno Beta replayed 18 English interview clips and two silence checks in real time, once
+per method after warm-up. I tested 17 methods on Windows and 15 on macOS, including
+experimental engines. The chart compares the ten methods that ran on both systems.
+
+I measured **word latency** for 101 time-stamped words across six clips. The clock starts
+when the speaker finishes a word and stops when that word appears and stays in the caption.
+Only matched words count toward the median.
 
 ![Median word latency for ten shared methods. Whisper large-v3 matched 101 timed words on both systems. Nemotron Live took 672 ms on Windows and 675 ms on Mac, matching 96 and 97 words respectively.](docs/benchmarks/interview-comparison.svg)
+
+With **Nemotron Live**, median word latency was almost identical on Windows (672 ms)
+and Mac (675 ms). It matched 96 of the 101 timed words on Windows and 97 on Mac.
+**Whisper large-v3** matched all 101 on both.
 
 <details>
 <summary>All 32 runs by platform</summary>
@@ -58,22 +87,6 @@ Both had two review timeouts.
 
 [Methodology](docs/benchmarks/README.md) · [Aggregate results (CSV)](docs/benchmarks/interview-results.csv)
 
-### Speech models
-
-The **Speech model** picker lists the options available in your build. The charts above
-include additional experimental engines available in Sunno Beta.
-
-![Sunno model guide. Windows x64 and Apple silicon offer Whisper base through large-v3. Windows ARM64 offers base and tiny. All three support Zipformer and Kroko.](docs/benchmarks/model-guide.svg)
-
-- **Multilingual Whisper** supports a fixed language or **Auto**. Windows x64 uses the CPU or an
-  NVIDIA GPU. Windows ARM64 uses ONNX Runtime GenAI. Apple silicon uses WhisperKit with Core ML.
-- **Kroko and Zipformer** stream English on the CPU. Kroko includes capitalization and
-  punctuation. Zipformer produces lowercase text.
-- **Apple Speech + Whisper** uses Apple Speech for live captions and large-v3 for corrections
-  in languages both models support.
-
-[Model specifications and platform requirements](docs/benchmarks/README.md#model-specifications)
-
 ### Whisper processing time
 
 <details>
@@ -89,6 +102,22 @@ audio across systems.
 
 </details>
 
+[Product decisions](#product-decisions-and-model-judgment) · [How I worked with AI](#how-i-worked-with-ai) · [What I pushed back on](#what-i-pushed-back-on)
+
+## Install
+
+<a href="https://get.microsoft.com/installer/download/9msv0v6jv8hk?referrer=appbadge&amp;cid=sunno-github"><picture><source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg" width="200"><img alt="Get Sunno from the Microsoft Store" src="https://get.microsoft.com/images/en-us%20dark.svg" width="200"></picture></a>
+
+You can also [build Sunno from source](#building).
+
+Choose a model on first launch. Whisper large-v3 is about 3 GB. Zipformer and Kroko
+are each under 70 MB. On a PC with an NVIDIA GPU, Sunno also downloads about 450 MB
+of CUDA libraries once. You’ll need an internet connection for downloads and update checks.
+
+For macOS, [download the Mac app](https://github.com/desigrit/sunno-macos).
+
+## Using Sunno
+
 ### Spoken language and translation
 
 In the sidebar, expand **Language** and choose **Spoken language** to search by name. English is the default.
@@ -100,85 +129,49 @@ Choose **Translate to** to read completed phrases in another language. The first
 a 638 MB translation model. Recognition and translation run on your device. Saved transcripts
 keep the original words and timestamps alongside completed translations.
 
-
-### Engine preview in 1.0.84
-
-The model picker now includes Moonshine Tiny, Small and Medium Streaming for English,
-plus Windows AI Speech where Windows reports support. These are opt-in experiments:
-no speed or accuracy ranking has been assigned yet, and your existing model choice stays
-unchanged. Windows manages its speech model download. Unsupported native engines are
-disabled with an explanation, not silently replaced by a cloud recognizer.
-
-Live audio is conditioned once as it arrives. Streaming engines keep decoder state and
-receive only new samples, including any samples accumulated while a caption refresh was
-skipped. Whisper still receives complete utterances for its existing two-pass decoding.
-Slow decoders get fewer provisional refreshes. Pause, device changes and helper failures
-reset stream state so old text cannot leak into a new capture session.
-
-Moonshine and the native engine currently provide line-level captions, without Whisper's
-word confidence, clarity scores or word-level recording navigation. Native engines do not
-use Sunno's custom vocabulary hints. Recognition remains local after model setup.
-
-Windows releases include separate x64 and native ARM64 packages. The ARM64 package runs
-Whisper base and tiny through ONNX Runtime GenAI, and Zipformer and Kroko through sherpa-onnx.
-Microphone capture, system audio, automatic speaker labels, recording, and the current UI
-are included. Moonshine currently requires the x64 package on Windows. ARM Whisper provides
-line-level captions without word confidence or clarity scores. The first observational benchmarks are recorded in
-[bench/results](bench/results/README.md#2026-10-05-engine-preview-first-observational-pass).
-They cover an i9-14900K desktop and M1 Max, not the older Intel or Snapdragon laptops.
-The new engines remain opt-in; these limited measurements do not establish accent accuracy.
-
-The expanded model picker is capped at three quarters of the sidebar, supports mouse-wheel
-scrolling and shows the native slim scrollbar on hover. Unknown caption delays are labelled
-explicitly. Windows model setup preserves the OS error and rechecks readiness after a
-background installation, rather than caching an unavailable model until Sunno restarts.
-
-### Appearance
-
-Choose **System**, **Light** or **Dark** in Settings > Appearance.
-System is the default and follows your Windows app appearance, including changes
-made while Sunno is open. The choice is saved, and switching applies immediately
-without restarting capture or reloading the speech model. Caption status colors
-adapt to the selected appearance. Windows contrast themes take precedence.
+<details>
+<summary>Speaker labels, scrolling, appearance, updates and speech engines</summary>
 
 ### Everyday use
 
-In **Settings > Updates**, choose **Check for updates** to look for newer stable releases
-on GitHub. **Download update** shows progress and supports cancellation. **Install update**
-opens Windows App Installer to complete the update. Settings and downloaded speech models
-stay in place. Finish any recording first; updating closes Sunno and clears the live transcript.
-Checks happen only when requested. No installer published on GitHub means there is no update
-available through this button, even when newer source code or a local build exists.
+**Windows default (Input + Output)** follows both default devices. Recordings include
+the same mix. In **Settings > Captions**, choose **Automatic (Experimental)** for speaker
+labels or **Off** for just the words. Labels can change as more speech arrives.
 
-Point it at a microphone and it writes down what people are saying, as they say it. Put it near
-the table at dinner, beside you in a meeting, or pass a small mic to whoever is talking.
+Scroll up to read earlier captions. Scroll back near the bottom or choose **Skip to current**
+to resume following live speech. Pauses and corrections preserve your place.
 
-- **Captions as you speak.** Initial text appears while you are talking and is revised as each
-  utterance ends. How quickly it arrives depends on the model and your machine.
-- **Optional speaker labels.** Choose Automatic (Experimental) to show revisable speaker
-  labels, or Off for just the words. Naming people is optional.
-- **Caption both sides of a call.** Choose **Windows default (Input + Output)** in the audio picker
-  to capture your microphone and PC playback in one transcript. Both follow your Windows defaults.
-  If you record, the recording includes the same mix.
-- **Handles accented speech well.** This was the whole reason for choosing Whisper large-v3 over
-  faster alternatives. See [the engineering notes](docs/ENGINEERING.md#why-these-choices).
-- **Shrinks to a strip** when you only want the words, and stays on top of whatever you are
-  reading.
-- **Runs without a graphics card.** Alongside the Whisper models there are two streaming ones,
-  Zipformer and Kroko, built for machines with no GPU. Both are under 70 MB, offering a smaller
-  download and an alternative to running Whisper on the processor.
-- **Saves a conversation when you want one.** Press record and Sunno writes the audio and its
-  transcript to your PC when you stop, with speaker labels and timestamps. Nothing is recorded
-  unless you ask, the folder is not even created until the first save, and nothing is uploaded
-  either way. See [Recording](#recording).
-- Adjustable text size, always on top, and you can select and copy any part of the transcript.
+### Appearance
 
-Scroll up to read earlier captions without being pulled back down by new words. Scroll back
-near the bottom, or select **Skip to current**, to resume following live captions. The subtle
-floating button appears while you are reading above the latest captions. Finalizing text and
-pauses in speech preserve your choice. The button scrolls smoothly for 0.2 to 1 second,
-depending on the distance, and stops if you scroll yourself. Windows' animation setting is
-respected. Clearing the transcript also resumes following.
+Choose **System**, **Light** or **Dark** in Settings > Appearance. The default follows
+Windows. Switching themes leaves captioning running. Windows contrast themes take precedence.
+
+### Updates
+
+In **Settings > Updates**, choose **Check for updates** to look for stable releases on GitHub.
+**Download update** shows progress and supports cancellation. **Install update** opens
+Windows App Installer. Finish any recording first. Updating closes Sunno and clears the
+live transcript. Settings and downloaded speech models stay in place.
+
+### Windows speech engines
+
+Windows x64 runs Whisper on the CPU or an NVIDIA GPU. Native ARM64 runs Whisper base and
+tiny through ONNX Runtime GenAI. Both builds support Zipformer and Kroko. Moonshine Tiny,
+Small and Medium Streaming are English options on x64.
+
+Windows AI Speech is available on supported PCs in non-Store builds. Windows manages
+model setup. Moonshine and Windows AI Speech provide line-level captions without word
+confidence, clarity scores or word-level recording navigation. ARM64 Whisper also provides
+line-level captions.
+
+Streaming engines process new audio as it arrives. Whisper revisits the growing phrase and
+checks it again at the end. Sunno spaces out live updates when decoding takes longer.
+See the [first engine tests](bench/results/README.md#2026-10-05-engine-preview-first-observational-pass).
+
+</details>
+
+<details>
+<summary>Compact mode and model picker</summary>
 
 <table>
 <tr>
@@ -187,29 +180,22 @@ respected. Clearing the transcript also resumes following.
 </tr>
 <tr>
 <td>Compact mode, for when you want the words and nothing else.</td>
-<td>Pick a model. Each one shows its size and how far behind it will run on your PC.</td>
+<td>The model picker shows download sizes and estimated delays.</td>
 </tr>
 </table>
 
+</details>
+
 ## It runs on your PC. All of it.
 
-This matters more than any feature.
+Sunno recognizes speech and translates captions on your PC. There’s no account or telemetry.
+After setup you can turn off Wi-Fi and keep captioning. Your conversations are not being uploaded anywhere.
 
-Captioning apps usually stream your microphone to a company's servers. That means the
-conversation at your dinner table, with your family in it, leaves your house. People who have not
-thought about it will still feel it, and they are right to.
+Sunno connects to download models, NVIDIA libraries when needed, and updates you request from GitHub.
+Update checks never include your audio or captions.
 
-Sunno does the recognition on your own machine. No account, no sign in, no telemetry, no server
-to send anything to. Once setup is done, turn off your Wi-Fi and it works exactly the same. The
-people around you are not being uploaded anywhere, and you can tell them so honestly.
-
-Sunno downloads speech models and, on a PC with an NVIDIA graphics card, the CUDA libraries
-that card needs. It also contacts GitHub when you request an app update check or download.
-Captioning works offline, and updates never send your audio or captions.
-
-Two things get written to disk, and both are yours: a pinned speaker's name and voice
-fingerprint, so Sunno recognises them next time, and any recording you deliberately make. Full
-details in [PRIVACY.md](PRIVACY.md).
+If you pin a speaker, their name and voice fingerprint are written to disk so Sunno can
+recognize them next time. Sunno saves audio and transcripts only when you record. See [PRIVACY.md](PRIVACY.md).
 
 ## Product decisions and model judgment
 
@@ -239,9 +225,9 @@ I asked for **Off** and **Automatic (Experimental)**, with labels that can be co
 
 ### What I would measure next
 
-I would compare the same speech across models, microphones and computers: how quickly words appear, when they stop changing, and which words are wrong. Speaker tests need to catch both one person being split into several speakers and different people being combined.
-
-I also want to test battery use and how tiring the captions are to follow. A fast model test is only one part of a comfortable conversation.
+I want to check the transcripts by hand, especially names and accented speech, and measure
+battery use during a full webinar. For speaker labels, I want to count how often Sunno splits
+one speaker into several people or combines different voices under one name.
 
 ## Recording
 
@@ -269,30 +255,19 @@ Change the folder in Settings. A few things worth knowing:
   for speech and not archival, but it does mean the audio and the transcript can never disagree,
   because they are the same samples.
 
-## Install
+## Honest about what it cannot do
 
-**Option A:**
-
-<a href="https://get.microsoft.com/installer/download/9msv0v6jv8hk?referrer=appbadge&amp;cid=sunno-github"><picture><source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg" width="200"><img alt="Get Sunno from the Microsoft Store" src="https://get.microsoft.com/images/en-us%20dark.svg" width="200"></picture></a>
-
-**Option B: From source** - see [Building](#building) below.
-
-On first run Sunno downloads a speech model. Whisper large-v3 is roughly 3 GB.
-Zipformer and Kroko are each under 70 MB. On a PC with an NVIDIA graphics card it also fetches about 450 MB of
-CUDA libraries, once, alongside the model. Those used to ship inside the installer, which
-made it 828 MB larger for every PC including the ones that can never use them. Downloading
-models and checking for app updates need an internet connection; captioning does not.
-
-It runs on any modern PC: with an NVIDIA GPU captions appear almost
-immediately once those libraries are in place, and without one you can either use your
-processor with a Whisper model, which works
-but lags further behind, or pick one of the streaming models built for exactly that case.
-The app measures your machine and tells you what to expect before you commit to a download.
-
-**Looking for Sunno on a Mac?** It is a separate app, in
-[desigrit/sunno-macos](https://github.com/desigrit/sunno-macos), with its own download.
+- **Room noise and overlapping speech** make it harder to pick out individual words.
+  Moving a microphone closer can help more than switching models.
+  See the [microphone tests](docs/ENGINEERING.md#microphone-matters-more-than-the-model).
+- **Speaker labels are experimental.** Sunno can mistake similar voices for one another,
+  especially during short or overlapping turns. New installations start with labels set to **Off**.
+  Updates preserve your setting. With labels off, Sunno skips speaker identification.
 
 ## Building
+
+<details>
+<summary>Run the backend, build Windows packages and run tests</summary>
 
 Requires .NET 8, the Windows App SDK, and Python 3.12 from python.org. Not the Microsoft Store
 Python build, which is sandboxed and unreliable at loading native CUDA DLLs.
@@ -332,28 +307,7 @@ Tests are standalone scripts rather than pytest:
 .\.venv\Scripts\python.exe tests\test_hallucinations.py
 ```
 
-## Honest about what it cannot do
-
-No captioning system is perfect, and anyone who tells you otherwise is selling something.
-
-- **Microphone placement matters more than the model.** Moving from a distant tabletop mic to a
-  close talking one is worth roughly twice the accuracy, which is more than any model change
-  available. There is a table of measured numbers in
-  [the engineering notes](docs/ENGINEERING.md#microphone-matters-more-than-the-model).
-- **Speaker labels are experimental.** Choose Off or Automatic in Settings under Captions.
-  Automatic shows provisional labels alongside the words and can correct them as more speech
-  arrives, without confirmation prompts or delaying transcription. Short turns, similar voices,
-  and overlapping speech can still be mislabelled. Off stops scheduling speaker inference and
-  ignores any result still finishing in the background. New installations
-  start with Off; updates preserve the previous Automatic behavior until you change it.
-  Voice references are learned in memory during the session. Naming or saving people is optional.
-- **Overlapping speech degrades badly.** When two people talk at once, single channel
-  recognition of any kind struggles. Separation models fast enough for real time are not
-  practical yet on this hardware.
-- **Across a noisy room it will drop words.**
-
-It is a tool for catching more of what is said, not a court transcript. Used that way, it is
-genuinely useful.
+</details>
 
 ## How it fits together
 
@@ -366,6 +320,9 @@ A Python backend does capture and recognition. A WinUI 3 desktop app displays th
 talks to it over a local WebSocket. They are separate processes on purpose, so the display could
 later move to a handheld screen while this PC keeps doing the work.
 
+<details>
+<summary>Source directories</summary>
+
 | Directory | Contents |
 |---|---|
 | `server/` | Python backend: capture, VAD, recognition, speaker labelling |
@@ -374,6 +331,8 @@ later move to a handheld screen while this PC keeps doing the work.
 | `packaging/` | Icon generation, CUDA trimming, MSIX build |
 | `docs/CONTEXT.md` | Project context and accumulated learnings, for picking this up cold |
 | `docs/ENGINEERING.md` | Why each decision was made, with the measurements behind it |
+
+</details>
 
 ## Licence
 
