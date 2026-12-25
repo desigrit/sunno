@@ -24,7 +24,7 @@ public partial class MainWindow
                 UpdateLayout();
                 var client = (FrameworkElement)Content;
                 var bitmap = new RenderTargetBitmap((int)client.ActualWidth, (int)client.ActualHeight, 96, 96, PixelFormats.Pbgra32);
-                bitmap.Render(client);
+                bitmap.Render(this);
                 var png = new PngBitmapEncoder();
                 png.Frames.Add(BitmapFrame.Create(bitmap));
                 using var file = File.Create(Path.Combine(folder, name + ".png"));
