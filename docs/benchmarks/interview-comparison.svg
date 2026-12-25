@@ -1,132 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="804" viewBox="0 0 960 804" role="img" aria-labelledby="title desc">
-<title id="title">Median stable word lag in Sunno Beta</title>
-<desc id="desc">Ten methods on the same English speech. Each row shows median lag in milliseconds and the number of matched words out of 101. A lower lag means a word settles sooner.</desc>
-<defs><linearGradient id="paper" x1="0" y1="0" x2="0.72" y2="0.35"><stop stop-color="#122d30"/><stop offset="1" stop-color="#0c161c"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="804" rx="20" fill="url(#paper)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="621" viewBox="0 0 960 621" role="img" aria-labelledby="title desc">
+<title id="title">Median word latency</title>
+<desc id="desc">Median delay from the end of each word until its last uninterrupted appearance, with matching word counts out of 101. Ten methods on both platforms.</desc>
+<rect x="0" y="0" width="960" height="621" rx="0" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<g transform="translate(34 26) scale(0.85)">
-<path d="M7 0H25A7 7 0 0 1 32 7V19A7 7 0 0 1 25 26H13L8 35L7 26A7 7 0 0 1 0 19V7A7 7 0 0 1 7 0Z" fill="#61e3bb"/>
-<rect x="5" y="6" width="22" height="3.4" rx="1.7" fill="#0c161c"/>
-<rect x="5" y="12.5" width="22" height="3.4" rx="1.7" fill="#0c161c"/>
-<rect x="5" y="19" width="13" height="3.4" rx="1.7" fill="#0c161c"/>
-</g>
-<text x="70" y="48" font-size="23" fill="#f3f7fa" font-weight="700" letter-spacing="-0.7">Sunno</text>
-<line x1="154" y1="31" x2="154" y2="49" stroke="#516469" stroke-width="1"/>
-<text x="170" y="46" font-size="14" fill="#61e3bb" font-weight="700" letter-spacing="1.6">BETA    /    SPEECH BENCHMARK</text>
-<text x="926" y="46" font-size="15" fill="#a6b9c3" text-anchor="end">18 English clips   ·   2 silence checks</text>
-<text x="34" y="106" font-size="40" fill="#f3f7fa" font-weight="700" letter-spacing="-1.4">When do the words settle?</text>
-<text x="35" y="137" font-size="18" fill="#a6b9c3">Median time from the end of a spoken word until it stays in the caption.</text>
-<line x1="34" y1="163" x2="926" y2="163" stroke="#2b3c45" stroke-width="1"/>
-<text x="35" y="199" font-size="16" fill="#f3f7fa" font-weight="700">Method</text>
-<text x="35" y="221" font-size="15" fill="#a6b9c3">Lower lag is faster</text>
-<circle cx="602" cy="193" r="5.8" fill="#61e3bb"/>
-<text x="615" y="199" font-size="16" fill="#61e3bb" font-weight="700">Windows</text>
-<text x="755" y="199" font-size="14" fill="#a6b9c3" text-anchor="end">RTX 8000</text>
-<path d="M795 185.8l7.2 7.2 -7.2 7.2 -7.2 -7.2Z" fill="#ffb67b"/>
-<text x="809" y="199" font-size="16" fill="#ffb67b" font-weight="700">macOS</text>
-<text x="927" y="199" font-size="14" fill="#a6b9c3" text-anchor="end">M1 Max</text>
-<text x="688" y="222" font-size="15" fill="#a6b9c3" text-anchor="end">Lag (ms)</text>
-<text x="755" y="222" font-size="15" fill="#a6b9c3" text-anchor="end">Words</text>
-<text x="858" y="222" font-size="15" fill="#a6b9c3" text-anchor="end">Lag (ms)</text>
-<text x="925" y="222" font-size="15" fill="#a6b9c3" text-anchor="end">Words</text>
-<text x="292" y="220" font-size="14" fill="#a6b9c3" text-anchor="middle">250 ms</text>
-<line x1="292" y1="235" x2="292" y2="721" stroke="#2b3c45" stroke-width="1.2"/>
-<text x="356" y="220" font-size="14" fill="#a6b9c3" text-anchor="middle">500 ms</text>
-<line x1="356" y1="235" x2="356" y2="721" stroke="#2b3c45" stroke-width="1.2"/>
-<text x="420" y="220" font-size="14" fill="#a6b9c3" text-anchor="middle">1 s</text>
-<line x1="420" y1="235" x2="420" y2="721" stroke="#526575" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="484" y="220" font-size="14" fill="#a6b9c3" text-anchor="middle">2 s</text>
-<line x1="484" y1="235" x2="484" y2="721" stroke="#2b3c45" stroke-width="1.2"/>
-<text x="548" y="220" font-size="14" fill="#a6b9c3" text-anchor="middle">4 s</text>
-<line x1="548" y1="235" x2="548" y2="721" stroke="#2b3c45" stroke-width="1.2"/>
-<line x1="35" y1="235" x2="926" y2="235" stroke="#2b3c45" stroke-width="1"/>
-<line x1="777" y1="181" x2="777" y2="721" stroke="#2b3c45" stroke-width="1"/>
-<text x="35" y="263" font-size="14" fill="#839da9" font-weight="700" letter-spacing="1.65">WHISPER</text>
-<text x="35" y="299" font-size="18" fill="#f3f7fa">Whisper large-v3</text>
-<line x1="368.9" y1="288" x2="577.3" y2="298" stroke="#668491" stroke-width="2.4"/>
-<circle cx="368.9" cy="288" r="5.8" fill="#61e3bb"/>
-<path d="M577.3 290.8l7.2 7.2 -7.2 7.2 -7.2 -7.2Z" fill="#ffb67b"/>
-<text x="688" y="299" font-size="20" fill="#61e3bb" font-weight="700" text-anchor="end">575</text>
-<text x="755" y="299" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
-<text x="858" y="299" font-size="20" fill="#ffb67b" font-weight="700" text-anchor="end">5,495</text>
-<text x="925" y="299" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
-<text x="35" y="337" font-size="18" fill="#f3f7fa">Whisper large-v3 · rolling</text>
-<line x1="364.6" y1="326" x2="578.9" y2="336" stroke="#668491" stroke-width="2.4"/>
-<circle cx="364.6" cy="326" r="5.8" fill="#61e3bb"/>
-<path d="M578.9 328.8l7.2 7.2 -7.2 7.2 -7.2 -7.2Z" fill="#ffb67b"/>
-<text x="688" y="337" font-size="20" fill="#61e3bb" font-weight="700" text-anchor="end">549</text>
-<text x="755" y="337" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
-<text x="858" y="337" font-size="20" fill="#ffb67b" font-weight="700" text-anchor="end">5,590</text>
-<text x="925" y="337" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
-<text x="35" y="375" font-size="18" fill="#f3f7fa">Whisper Turbo</text>
-<line x1="308.2" y1="364" x2="496.5" y2="374" stroke="#668491" stroke-width="2.4"/>
-<circle cx="308.2" cy="364" r="5.8" fill="#61e3bb"/>
-<path d="M496.5 366.8l7.2 7.2 -7.2 7.2 -7.2 -7.2Z" fill="#ffb67b"/>
-<text x="688" y="375" font-size="20" fill="#61e3bb" font-weight="700" text-anchor="end">298</text>
-<text x="755" y="375" font-size="17" fill="#a6b9c3" text-anchor="end">99</text>
-<text x="858" y="375" font-size="20" fill="#ffb67b" font-weight="700" text-anchor="end">2,289</text>
-<text x="925" y="375" font-size="17" fill="#a6b9c3" text-anchor="end">99</text>
-<text x="35" y="413" font-size="14" fill="#839da9" font-weight="700" letter-spacing="1.65">STREAMING</text>
-<text x="35" y="449" font-size="18" fill="#f3f7fa">Zipformer</text>
-<line x1="388" y1="438" x2="394.8" y2="448" stroke="#668491" stroke-width="2.4"/>
-<circle cx="388" cy="438" r="5.8" fill="#61e3bb"/>
-<path d="M394.8 440.8l7.2 7.2 -7.2 7.2 -7.2 -7.2Z" fill="#ffb67b"/>
-<text x="688" y="449" font-size="20" fill="#61e3bb" font-weight="700" text-anchor="end">707</text>
-<text x="755" y="449" font-size="17" fill="#a6b9c3" text-anchor="end">77</text>
-<text x="858" y="449" font-size="20" fill="#ffb67b" font-weight="700" text-anchor="end">761</text>
-<text x="925" y="449" font-size="17" fill="#a6b9c3" text-anchor="end">77</text>
-<text x="35" y="487" font-size="18" fill="#f3f7fa">Nemotron Live</text>
-<line x1="383.2" y1="476" x2="383.7" y2="486" stroke="#668491" stroke-width="2.4"/>
-<circle cx="383.2" cy="476" r="5.8" fill="#61e3bb"/>
-<path d="M383.7 478.8l7.2 7.2 -7.2 7.2 -7.2 -7.2Z" fill="#ffb67b"/>
-<text x="688" y="487" font-size="20" fill="#61e3bb" font-weight="700" text-anchor="end">672</text>
-<text x="755" y="487" font-size="17" fill="#a6b9c3" text-anchor="end">96</text>
-<text x="858" y="487" font-size="20" fill="#ffb67b" font-weight="700" text-anchor="end">675</text>
-<text x="925" y="487" font-size="17" fill="#a6b9c3" text-anchor="end">97</text>
-<text x="35" y="525" font-size="18" fill="#f3f7fa">Parakeet Live</text>
-<line x1="308.8" y1="514" x2="308.5" y2="524" stroke="#668491" stroke-width="2.4"/>
-<circle cx="308.8" cy="514" r="5.8" fill="#61e3bb"/>
-<path d="M308.5 516.8l7.2 7.2 -7.2 7.2 -7.2 -7.2Z" fill="#ffb67b"/>
-<text x="688" y="525" font-size="20" fill="#61e3bb" font-weight="700" text-anchor="end">300</text>
-<text x="755" y="525" font-size="17" fill="#a6b9c3" text-anchor="end">95</text>
-<text x="858" y="525" font-size="20" fill="#ffb67b" font-weight="700" text-anchor="end">299</text>
-<text x="925" y="525" font-size="17" fill="#a6b9c3" text-anchor="end">79</text>
-<text x="35" y="563" font-size="14" fill="#839da9" font-weight="700" letter-spacing="1.65">LIVE + REVIEW</text>
-<text x="35" y="599" font-size="18" fill="#f3f7fa">Zipformer + Whisper</text>
-<line x1="402.8" y1="588" x2="402.6" y2="598" stroke="#668491" stroke-width="2.4"/>
-<circle cx="402.8" cy="588" r="5.8" fill="#61e3bb"/>
-<path d="M402.6 590.8l7.2 7.2 -7.2 7.2 -7.2 -7.2Z" fill="#ffb67b"/>
-<text x="688" y="599" font-size="20" fill="#61e3bb" font-weight="700" text-anchor="end">830</text>
-<text x="755" y="599" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
-<text x="858" y="599" font-size="20" fill="#ffb67b" font-weight="700" text-anchor="end">829</text>
-<text x="925" y="599" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
-<text x="35" y="637" font-size="18" fill="#f3f7fa">Nemotron + Whisper</text>
-<line x1="384" y1="626" x2="378.2" y2="636" stroke="#668491" stroke-width="2.4"/>
-<circle cx="384" cy="626" r="5.8" fill="#61e3bb"/>
-<path d="M378.2 628.8l7.2 7.2 -7.2 7.2 -7.2 -7.2Z" fill="#ffb67b"/>
-<text x="688" y="637" font-size="20" fill="#61e3bb" font-weight="700" text-anchor="end">677</text>
-<text x="755" y="637" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
-<text x="858" y="637" font-size="20" fill="#ffb67b" font-weight="700" text-anchor="end">636</text>
-<text x="925" y="637" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
-<text x="35" y="675" font-size="18" fill="#f3f7fa">Parakeet + Whisper</text>
-<line x1="314.5" y1="664" x2="331" y2="674" stroke="#668491" stroke-width="2.4"/>
-<circle cx="314.5" cy="664" r="5.8" fill="#61e3bb"/>
-<path d="M331 666.8l7.2 7.2 -7.2 7.2 -7.2 -7.2Z" fill="#ffb67b"/>
-<text x="688" y="675" font-size="20" fill="#61e3bb" font-weight="700" text-anchor="end">319</text>
-<text x="755" y="675" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
-<text x="858" y="675" font-size="20" fill="#ffb67b" font-weight="700" text-anchor="end">381</text>
-<text x="925" y="675" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
-<text x="35" y="713" font-size="18" fill="#f3f7fa">Parakeet + TDT</text>
-<line x1="316.5" y1="702" x2="324.3" y2="712" stroke="#668491" stroke-width="2.4"/>
-<circle cx="316.5" cy="702" r="5.8" fill="#61e3bb"/>
-<path d="M324.3 704.8l7.2 7.2 -7.2 7.2 -7.2 -7.2Z" fill="#ffb67b"/>
-<text x="688" y="713" font-size="20" fill="#61e3bb" font-weight="700" text-anchor="end">326</text>
-<text x="755" y="713" font-size="17" fill="#a6b9c3" text-anchor="end">98</text>
-<text x="858" y="713" font-size="20" fill="#ffb67b" font-weight="700" text-anchor="end">355</text>
-<text x="925" y="713" font-size="17" fill="#a6b9c3" text-anchor="end">97</text>
-<line x1="35" y1="732" x2="926" y2="732" stroke="#2b3c45" stroke-width="1"/>
-<text x="35" y="759" font-size="16" fill="#f3f7fa" font-weight="700">Words</text>
-<text x="94" y="759" font-size="16" fill="#a6b9c3">shows matches out of 101 timed words. Only matches contribute to lag.</text>
-<text x="35" y="783" font-size="16" fill="#a6b9c3">The time axis doubles at each step. Each method ran once after warm-up.</text>
+<text x="24" y="42" font-size="26" fill="#192737" font-weight="700" letter-spacing="-0.6">Median word latency</text>
+<rect x="536" y="30" width="12" height="12" rx="2" fill="#378d80"/>
+<text x="557" y="42" font-size="17" fill="#39495c">Windows · RTX 8000</text>
+<rect x="772" y="30" width="12" height="12" rx="2" fill="#6c80af"/>
+<text x="793" y="42" font-size="17" fill="#39495c">macOS · M1 Max</text>
+<text x="24" y="113" font-size="16" fill="#596b7c">Method</text>
+<text x="254" y="113" font-size="15" fill="#596b7c" text-anchor="middle">0</text>
+<line x1="254" y1="126" x2="254" y2="598" stroke="#dee5e8" stroke-width="1"/>
+<text x="367.3" y="113" font-size="15" fill="#596b7c" text-anchor="middle">2,000</text>
+<line x1="367.3" y1="126" x2="367.3" y2="598" stroke="#dee5e8" stroke-width="1"/>
+<text x="480.7" y="113" font-size="15" fill="#596b7c" text-anchor="middle">4,000</text>
+<line x1="480.7" y1="126" x2="480.7" y2="598" stroke="#dee5e8" stroke-width="1"/>
+<text x="594" y="113" font-size="15" fill="#596b7c" text-anchor="middle">6,000</text>
+<line x1="594" y1="126" x2="594" y2="598" stroke="#dee5e8" stroke-width="1"/>
+<text x="710" y="81" font-size="16" fill="#39495c" font-weight="700" text-anchor="middle">Latency (ms)</text>
+<text x="873" y="81" font-size="16" fill="#39495c" font-weight="700" text-anchor="middle">Matched / 101</text>
+<line x1="641" y1="92" x2="774" y2="92" stroke="#dee5e8" stroke-width="1"/>
+<text x="702" y="113" font-size="15" fill="#20796e" font-weight="700" text-anchor="end">Windows</text>
+<text x="771" y="113" font-size="15" fill="#5169a4" font-weight="700" text-anchor="end">Mac</text>
+<line x1="804" y1="92" x2="937" y2="92" stroke="#dee5e8" stroke-width="1"/>
+<text x="865" y="113" font-size="15" fill="#20796e" font-weight="700" text-anchor="end">Windows</text>
+<text x="934" y="113" font-size="15" fill="#5169a4" font-weight="700" text-anchor="end">Mac</text>
+<line x1="24" y1="126" x2="936" y2="126" stroke="#dee5e8" stroke-width="1"/>
+<text x="24" y="160" font-size="18" fill="#192737">Whisper large-v3</text>
+<rect x="254" y="144" width="32.6" height="8" rx="2" fill="#378d80"/>
+<rect x="254" y="156" width="311.4" height="8" rx="2" fill="#6c80af"/>
+<text x="702" y="160" font-size="18" fill="#192737" font-weight="700" text-anchor="end">575</text>
+<text x="771" y="160" font-size="18" fill="#192737" font-weight="700" text-anchor="end">5,495</text>
+<text x="865" y="160" font-size="17" fill="#39495c" text-anchor="end">101</text>
+<text x="934" y="160" font-size="17" fill="#39495c" text-anchor="end">101</text>
+<text x="24" y="205" font-size="18" fill="#192737">Whisper large-v3 · rolling</text>
+<rect x="254" y="189" width="31.1" height="8" rx="2" fill="#378d80"/>
+<rect x="254" y="201" width="316.7" height="8" rx="2" fill="#6c80af"/>
+<text x="702" y="205" font-size="18" fill="#192737" font-weight="700" text-anchor="end">549</text>
+<text x="771" y="205" font-size="18" fill="#192737" font-weight="700" text-anchor="end">5,590</text>
+<text x="865" y="205" font-size="17" fill="#39495c" text-anchor="end">101</text>
+<text x="934" y="205" font-size="17" fill="#39495c" text-anchor="end">101</text>
+<text x="24" y="250" font-size="18" fill="#192737">Whisper Turbo</text>
+<rect x="254" y="234" width="16.9" height="8" rx="2" fill="#378d80"/>
+<rect x="254" y="246" width="129.7" height="8" rx="2" fill="#6c80af"/>
+<text x="702" y="250" font-size="18" fill="#192737" font-weight="700" text-anchor="end">298</text>
+<text x="771" y="250" font-size="18" fill="#192737" font-weight="700" text-anchor="end">2,289</text>
+<text x="865" y="250" font-size="17" fill="#39495c" text-anchor="end">99</text>
+<text x="934" y="250" font-size="17" fill="#39495c" text-anchor="end">99</text>
+<line x1="24" y1="271" x2="936" y2="271" stroke="#dee5e8" stroke-width="1"/>
+<text x="24" y="303" font-size="18" fill="#192737">Zipformer</text>
+<rect x="254" y="287" width="40.1" height="8" rx="2" fill="#378d80"/>
+<rect x="254" y="299" width="43.1" height="8" rx="2" fill="#6c80af"/>
+<text x="702" y="303" font-size="18" fill="#192737" font-weight="700" text-anchor="end">707</text>
+<text x="771" y="303" font-size="18" fill="#192737" font-weight="700" text-anchor="end">761</text>
+<text x="865" y="303" font-size="17" fill="#39495c" text-anchor="end">77</text>
+<text x="934" y="303" font-size="17" fill="#39495c" text-anchor="end">77</text>
+<text x="24" y="348" font-size="18" fill="#192737">Nemotron Live</text>
+<rect x="254" y="332" width="38.1" height="8" rx="2" fill="#378d80"/>
+<rect x="254" y="344" width="38.2" height="8" rx="2" fill="#6c80af"/>
+<text x="702" y="348" font-size="18" fill="#192737" font-weight="700" text-anchor="end">672</text>
+<text x="771" y="348" font-size="18" fill="#192737" font-weight="700" text-anchor="end">675</text>
+<text x="865" y="348" font-size="17" fill="#39495c" text-anchor="end">96</text>
+<text x="934" y="348" font-size="17" fill="#39495c" text-anchor="end">97</text>
+<text x="24" y="393" font-size="18" fill="#192737">Parakeet Live</text>
+<rect x="254" y="377" width="17" height="8" rx="2" fill="#378d80"/>
+<rect x="254" y="389" width="16.9" height="8" rx="2" fill="#6c80af"/>
+<text x="702" y="393" font-size="18" fill="#192737" font-weight="700" text-anchor="end">300</text>
+<text x="771" y="393" font-size="18" fill="#192737" font-weight="700" text-anchor="end">299</text>
+<text x="865" y="393" font-size="17" fill="#39495c" text-anchor="end">95</text>
+<text x="934" y="393" font-size="17" fill="#39495c" text-anchor="end">79</text>
+<line x1="24" y1="414" x2="936" y2="414" stroke="#dee5e8" stroke-width="1"/>
+<text x="24" y="446" font-size="18" fill="#192737">Zipformer + Whisper</text>
+<rect x="254" y="430" width="47" height="8" rx="2" fill="#378d80"/>
+<rect x="254" y="442" width="46.9" height="8" rx="2" fill="#6c80af"/>
+<text x="702" y="446" font-size="18" fill="#192737" font-weight="700" text-anchor="end">830</text>
+<text x="771" y="446" font-size="18" fill="#192737" font-weight="700" text-anchor="end">829</text>
+<text x="865" y="446" font-size="17" fill="#39495c" text-anchor="end">101</text>
+<text x="934" y="446" font-size="17" fill="#39495c" text-anchor="end">101</text>
+<text x="24" y="491" font-size="18" fill="#192737">Nemotron + Whisper</text>
+<rect x="254" y="475" width="38.4" height="8" rx="2" fill="#378d80"/>
+<rect x="254" y="487" width="36" height="8" rx="2" fill="#6c80af"/>
+<text x="702" y="491" font-size="18" fill="#192737" font-weight="700" text-anchor="end">677</text>
+<text x="771" y="491" font-size="18" fill="#192737" font-weight="700" text-anchor="end">636</text>
+<text x="865" y="491" font-size="17" fill="#39495c" text-anchor="end">101</text>
+<text x="934" y="491" font-size="17" fill="#39495c" text-anchor="end">101</text>
+<text x="24" y="536" font-size="18" fill="#192737">Parakeet + Whisper</text>
+<rect x="254" y="520" width="18.1" height="8" rx="2" fill="#378d80"/>
+<rect x="254" y="532" width="21.6" height="8" rx="2" fill="#6c80af"/>
+<text x="702" y="536" font-size="18" fill="#192737" font-weight="700" text-anchor="end">319</text>
+<text x="771" y="536" font-size="18" fill="#192737" font-weight="700" text-anchor="end">381</text>
+<text x="865" y="536" font-size="17" fill="#39495c" text-anchor="end">101</text>
+<text x="934" y="536" font-size="17" fill="#39495c" text-anchor="end">101</text>
+<text x="24" y="581" font-size="18" fill="#192737">Parakeet + TDT</text>
+<rect x="254" y="565" width="18.5" height="8" rx="2" fill="#378d80"/>
+<rect x="254" y="577" width="20.1" height="8" rx="2" fill="#6c80af"/>
+<text x="702" y="581" font-size="18" fill="#192737" font-weight="700" text-anchor="end">326</text>
+<text x="771" y="581" font-size="18" fill="#192737" font-weight="700" text-anchor="end">355</text>
+<text x="865" y="581" font-size="17" fill="#39495c" text-anchor="end">98</text>
+<text x="934" y="581" font-size="17" fill="#39495c" text-anchor="end">97</text>
+<line x1="24" y1="598" x2="936" y2="598" stroke="#dee5e8" stroke-width="1"/>
 </g>
 </svg>
