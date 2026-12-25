@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="911" viewBox="0 0 960 911" role="img" aria-labelledby="title desc">
+<title id="title">macOS  /  Apple M1 Max</title>
+<desc id="desc">Time to first text, median and 95th percentile word lag, matched words, and withdrawals per 100 reference words. Ranked by median word lag.</desc>
+<defs><linearGradient id="paper" x1="0" y1="0" x2="0.72" y2="0.35"><stop stop-color="#122d30"/><stop offset="1" stop-color="#0c161c"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="911" rx="20" fill="url(#paper)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<g transform="translate(34 26) scale(0.85)">
+<path d="M7 0H25A7 7 0 0 1 32 7V19A7 7 0 0 1 25 26H13L8 35L7 26A7 7 0 0 1 0 19V7A7 7 0 0 1 7 0Z" fill="#61e3bb"/>
+<rect x="5" y="6" width="22" height="3.4" rx="1.7" fill="#0c161c"/>
+<rect x="5" y="12.5" width="22" height="3.4" rx="1.7" fill="#0c161c"/>
+<rect x="5" y="19" width="13" height="3.4" rx="1.7" fill="#0c161c"/>
+</g>
+<text x="70" y="48" font-size="23" fill="#f3f7fa" font-weight="700" letter-spacing="-0.7">Sunno</text>
+<line x1="154" y1="31" x2="154" y2="49" stroke="#516469" stroke-width="1"/>
+<text x="170" y="46" font-size="14" fill="#61e3bb" font-weight="700" letter-spacing="1.6">BETA    /    MACOS</text>
+<text x="926" y="46" font-size="15" fill="#a6b9c3" text-anchor="end">15 methods   ·   18 English clips</text>
+<text x="34" y="101" font-size="33" fill="#f3f7fa" font-weight="700" letter-spacing="-1">macOS  /  Apple M1 Max</text>
+<text x="35" y="134" font-size="17" fill="#f3f7fa" font-weight="700">Word lag</text>
+<circle cx="136" cy="128" r="5.6" fill="#ffb67b"/>
+<text x="150" y="134" font-size="16" fill="#a6b9c3">Median</text>
+<line x1="224" y1="128" x2="238" y2="128" stroke="#ffb67b" stroke-width="2"/>
+<line x1="238" y1="122" x2="238" y2="134" stroke="#ffb67b" stroke-width="2.5"/>
+<text x="248" y="134" font-size="16" fill="#a6b9c3">95th percentile</text>
+<text x="926" y="134" font-size="16" fill="#a6b9c3" text-anchor="end">Times in milliseconds</text>
+<line x1="34" y1="156" x2="926" y2="156" stroke="#2b3c45" stroke-width="1"/>
+<text x="34" y="193" font-size="16" fill="#f3f7fa" font-weight="700">Method</text>
+<text x="277" y="193" font-size="15" fill="#a6b9c3" text-anchor="middle">250</text>
+<line x1="277" y1="208" x2="277" y2="781" stroke="#2b3c45" stroke-width="1"/>
+<text x="353" y="193" font-size="15" fill="#a6b9c3" text-anchor="middle">1k</text>
+<line x1="353" y1="208" x2="353" y2="781" stroke="#2b3c45" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="429" y="193" font-size="15" fill="#a6b9c3" text-anchor="middle">4k</text>
+<line x1="429" y1="208" x2="429" y2="781" stroke="#2b3c45" stroke-width="1"/>
+<text x="505" y="193" font-size="15" fill="#a6b9c3" text-anchor="middle">16k</text>
+<line x1="505" y1="208" x2="505" y2="781" stroke="#2b3c45" stroke-width="1"/>
+<text x="591" y="182" font-size="15" fill="#f3f7fa" font-weight="700" text-anchor="end">First</text>
+<text x="591" y="201" font-size="15" fill="#a6b9c3" text-anchor="end">text</text>
+<text x="674" y="182" font-size="15" fill="#ffb67b" font-weight="700" text-anchor="end">Lag</text>
+<text x="674" y="201" font-size="15" fill="#ffb67b" text-anchor="end">p50</text>
+<text x="757" y="182" font-size="15" fill="#f3f7fa" font-weight="700" text-anchor="end">Lag</text>
+<text x="757" y="201" font-size="15" fill="#a6b9c3" text-anchor="end">p95</text>
+<text x="842" y="182" font-size="15" fill="#f3f7fa" font-weight="700" text-anchor="end">Words</text>
+<text x="842" y="201" font-size="15" fill="#a6b9c3" text-anchor="end">of 101</text>
+<text x="926" y="182" font-size="15" fill="#f3f7fa" font-weight="700" text-anchor="end">Edits</text>
+<text x="926" y="201" font-size="15" fill="#a6b9c3" text-anchor="end">/ 100</text>
+<line x1="34" y1="211" x2="926" y2="211" stroke="#2b3c45" stroke-width="1"/>
+<text x="34" y="237" font-size="17" fill="#f3f7fa">Parakeet Live *</text>
+<line x1="286.8" y1="231" x2="323.7" y2="231" stroke="#ffb67b" stroke-width="2"/>
+<line x1="323.7" y1="225" x2="323.7" y2="237" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="286.8" cy="231" r="5.4" fill="#ffb67b"/>
+<text x="591" y="237" font-size="17" fill="#f3f7fa" text-anchor="end">1,132</text>
+<text x="674" y="237" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">299</text>
+<text x="757" y="237" font-size="17" fill="#f3f7fa" text-anchor="end">586</text>
+<text x="842" y="237" font-size="17" fill="#a6b9c3" text-anchor="end">79</text>
+<text x="926" y="237" font-size="17" fill="#a6b9c3" text-anchor="end">15.1</text>
+<text x="34" y="274" font-size="17" fill="#f3f7fa">Parakeet + TDT</text>
+<line x1="296.2" y1="268" x2="461.9" y2="268" stroke="#ffb67b" stroke-width="2"/>
+<line x1="461.9" y1="262" x2="461.9" y2="274" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="296.2" cy="268" r="5.4" fill="#ffb67b"/>
+<text x="591" y="274" font-size="17" fill="#f3f7fa" text-anchor="end">1,184</text>
+<text x="674" y="274" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">355</text>
+<text x="757" y="274" font-size="17" fill="#f3f7fa" text-anchor="end">7,290</text>
+<text x="842" y="274" font-size="17" fill="#a6b9c3" text-anchor="end">97</text>
+<text x="926" y="274" font-size="17" fill="#a6b9c3" text-anchor="end">26.6</text>
+<text x="34" y="311" font-size="17" fill="#f3f7fa">Parakeet + Whisper *</text>
+<line x1="300.1" y1="305" x2="491.2" y2="305" stroke="#ffb67b" stroke-width="2"/>
+<line x1="491.2" y1="299" x2="491.2" y2="311" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="300.1" cy="305" r="5.4" fill="#ffb67b"/>
+<text x="591" y="311" font-size="17" fill="#f3f7fa" text-anchor="end">1,202</text>
+<text x="674" y="311" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">381</text>
+<text x="757" y="311" font-size="17" fill="#f3f7fa" text-anchor="end">12,434</text>
+<text x="842" y="311" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
+<text x="926" y="311" font-size="17" fill="#a6b9c3" text-anchor="end">30.4</text>
+<text x="34" y="348" font-size="17" fill="#f3f7fa">Nemotron + Whisper *</text>
+<line x1="328.2" y1="342" x2="366.6" y2="342" stroke="#ffb67b" stroke-width="2"/>
+<line x1="366.6" y1="336" x2="366.6" y2="348" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="328.2" cy="342" r="5.4" fill="#ffb67b"/>
+<text x="591" y="348" font-size="17" fill="#f3f7fa" text-anchor="end">1,239</text>
+<text x="674" y="348" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">636</text>
+<text x="757" y="348" font-size="17" fill="#f3f7fa" text-anchor="end">1,282</text>
+<text x="842" y="348" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
+<text x="926" y="348" font-size="17" fill="#a6b9c3" text-anchor="end">15.9</text>
+<line x1="34" y1="360.5" x2="926" y2="360.5" stroke="#2b3c45" stroke-width="1"/>
+<text x="34" y="385" font-size="17" fill="#f3f7fa">Nemotron Live</text>
+<line x1="331.4" y1="379" x2="359.2" y2="379" stroke="#ffb67b" stroke-width="2"/>
+<line x1="359.2" y1="373" x2="359.2" y2="385" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="331.4" cy="379" r="5.4" fill="#ffb67b"/>
+<text x="591" y="385" font-size="17" fill="#f3f7fa" text-anchor="end">1,293</text>
+<text x="674" y="385" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">675</text>
+<text x="757" y="385" font-size="17" fill="#f3f7fa" text-anchor="end">1,119</text>
+<text x="842" y="385" font-size="17" fill="#a6b9c3" text-anchor="end">97</text>
+<text x="926" y="385" font-size="17" fill="#a6b9c3" text-anchor="end">5.0</text>
+<text x="34" y="422" font-size="17" fill="#f3f7fa">Zipformer</text>
+<line x1="338" y1="416" x2="349.6" y2="416" stroke="#ffb67b" stroke-width="2"/>
+<line x1="349.6" y1="410" x2="349.6" y2="422" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="338" cy="416" r="5.4" fill="#ffb67b"/>
+<text x="591" y="422" font-size="17" fill="#f3f7fa" text-anchor="end">1,089</text>
+<text x="674" y="422" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">761</text>
+<text x="757" y="422" font-size="17" fill="#f3f7fa" text-anchor="end">940</text>
+<text x="842" y="422" font-size="17" fill="#a6b9c3" text-anchor="end">77</text>
+<text x="926" y="422" font-size="17" fill="#a6b9c3" text-anchor="end">26.8</text>
+<text x="34" y="459" font-size="17" fill="#f3f7fa">Zipformer + Whisper *</text>
+<line x1="342.7" y1="453" x2="475" y2="453" stroke="#ffb67b" stroke-width="2"/>
+<line x1="475" y1="447" x2="475" y2="459" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="342.7" cy="453" r="5.4" fill="#ffb67b"/>
+<text x="591" y="459" font-size="17" fill="#f3f7fa" text-anchor="end">1,059</text>
+<text x="674" y="459" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">829</text>
+<text x="757" y="459" font-size="17" fill="#f3f7fa" text-anchor="end">9,252</text>
+<text x="842" y="459" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
+<text x="926" y="459" font-size="17" fill="#a6b9c3" text-anchor="end">60.2</text>
+<text x="34" y="496" font-size="17" fill="#f3f7fa">Apple Fast + Whisper *</text>
+<line x1="354.4" y1="490" x2="452.4" y2="490" stroke="#ffb67b" stroke-width="2"/>
+<line x1="452.4" y1="484" x2="452.4" y2="496" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="354.4" cy="490" r="5.4" fill="#ffb67b"/>
+<text x="591" y="496" font-size="17" fill="#f3f7fa" text-anchor="end">1,292</text>
+<text x="674" y="496" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">1,027</text>
+<text x="757" y="496" font-size="17" fill="#f3f7fa" text-anchor="end">6,134</text>
+<text x="842" y="496" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
+<text x="926" y="496" font-size="17" fill="#a6b9c3" text-anchor="end">27.2</text>
+<line x1="34" y1="508.5" x2="926" y2="508.5" stroke="#2b3c45" stroke-width="1"/>
+<text x="34" y="533" font-size="17" fill="#f3f7fa">Apple Speech Fast</text>
+<line x1="354.6" y1="527" x2="373.5" y2="527" stroke="#ffb67b" stroke-width="2"/>
+<line x1="373.5" y1="521" x2="373.5" y2="533" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="354.6" cy="527" r="5.4" fill="#ffb67b"/>
+<text x="591" y="533" font-size="17" fill="#f3f7fa" text-anchor="end">1,277</text>
+<text x="674" y="533" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">1,030</text>
+<text x="757" y="533" font-size="17" fill="#f3f7fa" text-anchor="end">1,453</text>
+<text x="842" y="533" font-size="17" fill="#a6b9c3" text-anchor="end">95</text>
+<text x="926" y="533" font-size="17" fill="#a6b9c3" text-anchor="end">9.1</text>
+<text x="34" y="570" font-size="17" fill="#f3f7fa">Apple Speech</text>
+<line x1="393.1" y1="564" x2="431.4" y2="564" stroke="#ffb67b" stroke-width="2"/>
+<line x1="431.4" y1="558" x2="431.4" y2="570" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="393.1" cy="564" r="5.4" fill="#ffb67b"/>
+<text x="591" y="570" font-size="17" fill="#f3f7fa" text-anchor="end">3,980</text>
+<text x="674" y="570" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">2,077</text>
+<text x="757" y="570" font-size="17" fill="#f3f7fa" text-anchor="end">4,180</text>
+<text x="842" y="570" font-size="17" fill="#a6b9c3" text-anchor="end">98</text>
+<text x="926" y="570" font-size="17" fill="#a6b9c3" text-anchor="end">3.6</text>
+<text x="34" y="607" font-size="17" fill="#f3f7fa">Whisper Turbo</text>
+<line x1="398.4" y1="601" x2="420" y2="601" stroke="#ffb67b" stroke-width="2"/>
+<line x1="420" y1="595" x2="420" y2="607" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="398.4" cy="601" r="5.4" fill="#ffb67b"/>
+<text x="591" y="607" font-size="17" fill="#f3f7fa" text-anchor="end">2,114</text>
+<text x="674" y="607" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">2,289</text>
+<text x="757" y="607" font-size="17" fill="#f3f7fa" text-anchor="end">3,397</text>
+<text x="842" y="607" font-size="17" fill="#a6b9c3" text-anchor="end">99</text>
+<text x="926" y="607" font-size="17" fill="#a6b9c3" text-anchor="end">11.3</text>
+<text x="34" y="644" font-size="17" fill="#f3f7fa">Whisper large-v3 · GPU</text>
+<line x1="416.1" y1="638" x2="456.7" y2="638" stroke="#ffb67b" stroke-width="2"/>
+<line x1="456.7" y1="632" x2="456.7" y2="644" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="416.1" cy="638" r="5.4" fill="#ffb67b"/>
+<text x="591" y="644" font-size="17" fill="#f3f7fa" text-anchor="end">1,891</text>
+<text x="674" y="644" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">3,164</text>
+<text x="757" y="644" font-size="17" fill="#f3f7fa" text-anchor="end">6,635</text>
+<text x="842" y="644" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
+<text x="926" y="644" font-size="17" fill="#a6b9c3" text-anchor="end">11.7</text>
+<line x1="34" y1="656.5" x2="926" y2="656.5" stroke="#2b3c45" stroke-width="1"/>
+<text x="34" y="681" font-size="17" fill="#f3f7fa">Whisper large-v3 · split</text>
+<line x1="435.4" y1="675" x2="463.4" y2="675" stroke="#ffb67b" stroke-width="2"/>
+<line x1="463.4" y1="669" x2="463.4" y2="681" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="435.4" cy="675" r="5.4" fill="#ffb67b"/>
+<text x="591" y="681" font-size="17" fill="#f3f7fa" text-anchor="end">2,531</text>
+<text x="674" y="681" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">4,497</text>
+<text x="757" y="681" font-size="17" fill="#f3f7fa" text-anchor="end">7,492</text>
+<text x="842" y="681" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
+<text x="926" y="681" font-size="17" fill="#a6b9c3" text-anchor="end">8.2</text>
+<text x="34" y="718" font-size="17" fill="#f3f7fa">Whisper large-v3</text>
+<line x1="446.4" y1="712" x2="475.4" y2="712" stroke="#ffb67b" stroke-width="2"/>
+<line x1="475.4" y1="706" x2="475.4" y2="718" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="446.4" cy="712" r="5.4" fill="#ffb67b"/>
+<text x="591" y="718" font-size="17" fill="#f3f7fa" text-anchor="end">2,727</text>
+<text x="674" y="718" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">5,495</text>
+<text x="757" y="718" font-size="17" fill="#f3f7fa" text-anchor="end">9,332</text>
+<text x="842" y="718" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
+<text x="926" y="718" font-size="17" fill="#a6b9c3" text-anchor="end">7.2</text>
+<text x="34" y="755" font-size="17" fill="#f3f7fa">Whisper large-v3 · rolling</text>
+<line x1="447.3" y1="749" x2="485.9" y2="749" stroke="#ffb67b" stroke-width="2"/>
+<line x1="485.9" y1="743" x2="485.9" y2="755" stroke="#ffb67b" stroke-width="2.5"/>
+<circle cx="447.3" cy="749" r="5.4" fill="#ffb67b"/>
+<text x="591" y="755" font-size="17" fill="#f3f7fa" text-anchor="end">2,729</text>
+<text x="674" y="755" font-size="19" fill="#ffb67b" font-weight="700" text-anchor="end">5,590</text>
+<text x="757" y="755" font-size="17" fill="#f3f7fa" text-anchor="end">11,294</text>
+<text x="842" y="755" font-size="17" fill="#a6b9c3" text-anchor="end">101</text>
+<text x="926" y="755" font-size="17" fill="#a6b9c3" text-anchor="end">6.8</text>
+<line x1="34" y1="772" x2="926" y2="772" stroke="#2b3c45" stroke-width="1"/>
+<text x="35" y="802" font-size="16" fill="#f3f7fa" font-weight="700">First text</text>
+<text x="114" y="802" font-size="16" fill="#a6b9c3">is the median wait from speech onset. Only matched words count toward lag.</text>
+<text x="35" y="827" font-size="16" fill="#f3f7fa" font-weight="700">Edits</text>
+<text x="82" y="827" font-size="16" fill="#a6b9c3">are words withdrawn per 100 reference words. The lag plot uses a logarithmic scale.</text>
+<text x="35" y="864" font-size="20" fill="#ffb67b" font-weight="700">*</text>
+<text x="55" y="864" font-size="16" fill="#a6b9c3">Parakeet Live missed one final caption. Each marked pairing had two reviews time out.</text>
+</g>
+</svg>

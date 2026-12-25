@@ -1,0 +1,33 @@
+platform,method,first_text_p50_ms,first_text_p95_ms,word_lag_p50_ms,word_lag_p95_ms,matched_out_of_101,withdrawn_per_100,empty_reviews,expired_reviews,missing_finals
+RTX 8000,Turbo + TensorRT,563,1061.3,284,719.8,99,54.871,0,0,0
+RTX 8000,Distil-Whisper large-v3,625,893.6,297,682.5,100,51.292,0,0,0
+RTX 8000,Whisper Turbo,617,1076.5,298,840.3,99,50.497,0,0,0
+RTX 8000,Parakeet Live,992.5,2200.9,300,645,95,19.284,0,0,0
+RTX 8000,Parakeet TDT,570.5,855.5,316.5,820.5,98,65.805,0,0,0
+RTX 8000,Parakeet + Whisper,1000.5,2217.4,319,2079,101,30.417,1,0,0
+RTX 8000,Parakeet + TDT,977,2327.8,326,1014.3,98,29.423,1,0,0
+RTX 8000,Parakeet + Turbo,984.5,2255.5,328,806.5,99,29.423,1,0,0
+RTX 8000,Whisper large-v3 / rolling,726.5,1157.2,549,1054,101,40.159,0,0,0
+RTX 8000,Whisper large-v3,735,1272.7,575,1000,101,40.358,0,0,0
+RTX 8000,Whisper large-v3 / INT8,774,1122.5,611,1326,101,50.298,0,0,0
+RTX 8000,Nemotron Live,1313,2229.4,671.5,1141.2,96,5.368,0,0,0
+RTX 8000,Nemotron + Whisper,1335.5,2213.4,677,1601,101,15.308,1,0,0
+RTX 8000,Nemotron + TDT,1360,2195.2,690,1337.5,98,15.308,1,0,0
+RTX 8000,Zipformer,1071,1532.5,707,983.4,77,26.441,0,0,0
+RTX 8000,Nemotron + Turbo,1305.5,2262.8,720,1314.5,99,15.905,1,0,0
+RTX 8000,Zipformer + Whisper,1047,1652.5,830,5603,101,60.835,1,0,0
+M1 Max,Parakeet Live,1131.6,2829.6,298.9,586.4,79,15.109,0,0,1
+M1 Max,Parakeet + TDT,1183.7,6077.8,354.7,7289.9,97,26.64,0,0,0
+M1 Max,Parakeet + Whisper,1202.2,6628,381.2,12433.9,101,30.417,0,2,0
+M1 Max,Nemotron + Whisper,1238.5,2170.2,635.7,1281.8,101,15.905,0,2,0
+M1 Max,Nemotron Live,1293.2,2086.2,674.7,1119.1,97,4.97,0,0,0
+M1 Max,Zipformer,1088.6,1584.4,760.9,939.9,77,26.839,0,0,0
+M1 Max,Zipformer + Whisper,1058.5,1559.4,828.5,9251.7,101,60.239,0,2,0
+M1 Max,Apple Fast + Whisper,1292.3,2124.8,1026.7,6134.2,101,27.237,0,2,0
+M1 Max,Apple Speech Fast,1276.7,2179.4,1030.4,1452.6,95,9.145,0,0,0
+M1 Max,Apple Speech,3980.2,4229.6,2077.1,4179.7,98,3.579,0,0,0
+M1 Max,Whisper Turbo,2114.2,4801.2,2289.3,3396.5,99,11.332,0,0,0
+M1 Max,Whisper large-v3 / GPU,1891.3,4687.2,3164.2,6634.8,101,11.73,0,0,0
+M1 Max,Whisper large-v3 / split,2531.2,5463.4,4496.5,7491.9,101,8.151,0,0,0
+M1 Max,Whisper large-v3,2726.8,5962.2,5494.7,9331.8,101,7.157,0,0,0
+M1 Max,Whisper large-v3 / rolling,2728.9,6509.6,5589.6,11294.4,101,6.759,0,0,0
