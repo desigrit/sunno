@@ -12,6 +12,10 @@ def session(path, gpu=True):
     options.intra_op_num_threads = 2
     options.inter_op_num_threads = 1
     options.log_severity_level = 3
+    # On Turing, ORT 1.23.2's extended CUDA optimizations can turn both
+    # Parakeet exports into blank-only recognizers. Basic passes preserve speech.
+    if gpu and path.parent.name in ("tdt", "onnx"):
+        options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
     providers = ["CPUExecutionProvider"]
     if gpu:
         providers.insert(0, ("CUDAExecutionProvider", {"cudnn_conv_algo_search": "HEURISTIC"}))
@@ -73,6 +77,18 @@ class Decoder:
     def close(self):
         self.encoder = self.decoder = None
 
+    def warmup(self):
+        from .bench import cases
+        from .engines import words
+        sample = next(cases("smoke"))
+        if self.tdt:
+            result = self.final(sample["pcm"])
+        else:
+            result = self.stream(0, sample["pcm"], True)
+            self.reset_stream()
+        if len(set(words(result.text)) & set(words(sample["reference"]))) < 4:
+            raise RuntimeError("The GPU speech check failed. Try another method or update the NVIDIA driver.")
+
 
 class TDT(Decoder):
     def __init__(self, settings, root):
@@ -93,9 +109,6 @@ class TDT(Decoder):
 
     def final(self, audio):
         return self.recognize(audio, True)
-
-    def warmup(self):
-        self.final(np.zeros(16000, np.float32))
 
 
 class Transducer(Decoder):
@@ -147,7 +160,3 @@ class Transducer(Decoder):
             self.push()
         text = "".join(self.pieces).replace("▁", " ").strip()
         return Transcript(text, self.count/16000, (time.monotonic()-start)*1000, final)
-
-    def warmup(self):
-        self.stream(0, np.zeros(16000, np.float32), True)
-        self.reset_stream()

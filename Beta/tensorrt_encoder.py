@@ -2,7 +2,6 @@
 import ctypes as ct
 import hashlib
 import os
-import time
 
 import ctranslate2
 import numpy as np

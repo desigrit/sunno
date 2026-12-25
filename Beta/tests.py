@@ -1,18 +1,16 @@
 """Deterministic tests. No audio hardware or GPU needed."""
-import io
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
 import zipfile
 
 import numpy as np
 
-from .bench import cases, summarize
+from .bench import cases
 from .engines import METHODS, join_draft
 from .measure import summarize as telemetry
-from .report import coverage, metrics, write
+from .report import coverage, write
 from .transducers import Transducer
 from .interviews import read_set
 from .assets import CATALOG
@@ -32,6 +30,15 @@ class Tests(unittest.TestCase):
             for size, digest in spec["files"].values():
                 self.assertGreater(size, 0)
                 self.assertEqual(len(digest), 64)
+
+    def test_blank_gpu_is_an_error(self):
+        from types import SimpleNamespace
+        engine = Transducer.__new__(Transducer)
+        engine.tdt = False
+        engine.stream = lambda *_: SimpleNamespace(text="")
+        engine.reset_stream = lambda: None
+        with self.assertRaisesRegex(RuntimeError, "GPU speech check"):
+            engine.warmup()
 
     def test_sources(self):
         for source in ("loopback", "microphone", "combined"):

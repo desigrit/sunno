@@ -360,7 +360,7 @@ class AsrWorker:
 class CaptionPipeline:
     """VAD-driven segmentation feeding the two-pass ASR worker.
 
-    ``run()`` may be called repeatedly , once per capture session , as the user stops and
+    ``run()`` may be called once per capture session as the user stops and
     starts transcription. The ASR worker thread outlives those sessions so the model stays
     resident; only ``close()`` tears it down.
     """

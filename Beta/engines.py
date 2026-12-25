@@ -2,18 +2,12 @@
 from __future__ import annotations
 
 import json
-import os
 import re
-from dataclasses import dataclass
 import time
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 
-import numpy as np
-
 from server.config import Settings, SAMPLE_RATE
-from server.engine import Transcript
-from server.paths import data_dir
 
 ROOT = Path(__file__).resolve().parent
 METHODS = {m["id"]: m for m in json.loads((ROOT / "methods.json").read_text(encoding="utf8"))}
@@ -131,7 +125,6 @@ class LiveEngine(Instrument):
         self.close()
         if self.corrector:
             self.corrector.close()
-
 
 
 def load_engine(method, notify, trace=None):

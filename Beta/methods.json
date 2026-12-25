@@ -3,7 +3,7 @@
     "id": "control",
     "name": "Whisper large-v3",
     "engine": "large",
-    "detail": "Full English phrases on CUDA. This is the reference for the Mac comparison."
+    "detail": "Decode full English phrases on the NVIDIA GPU."
   },
   {
     "id": "turbo",

@@ -112,9 +112,8 @@ public partial class MainWindow : Window
             item.VerticalContentAlignment = VerticalAlignment.Center;
             item.Padding = new Thickness(6, 0, 0, 0);
             item.Background = Brushes.Transparent;
-            var row = new Border { Child = item, CornerRadius = new CornerRadius(5), MinHeight = 34,
+            var row = new Border { Child = item, CornerRadius = new CornerRadius(5), MinHeight = 32,
                                    Padding = new Thickness(10, 0, 4, 0), Margin = new Thickness(0, 1, 5, 1) };
-            if (!IsCompare && current == m) row.SetResourceReference(BackgroundProperty, "Selected");
             row.MouseEnter += (_, _) => {
                 if (IsCompare || current != m) row.SetResourceReference(Border.BackgroundProperty, "Hover");
             };
@@ -194,8 +193,8 @@ public partial class MainWindow : Window
     {
         if (!ready) return;
         MethodsTitle.Text = IsCompare ? $"Methods ({included.Count})" : "Method";
-        All.Content = included.Count == methods.Count ? "None" : "All";
-        Detail.Text = IsCompare ? "Use the same clips for every method. Include Whisper large-v3 as a baseline." : current.detail;
+        All.Content = included.Count == methods.Count ? "Clear all" : "Select all";
+        Detail.Text = IsCompare ? "Include Whisper large-v3 to compare against the baseline." : current.detail;
         Choose.Content = interviews == null ? "Use interviews…" : "Use built-in clips";
         Samples.Text = interviews == null ? "Built-in clips" : Path.GetFileName(interviews);
         Samples.ToolTip = Samples.Text;
@@ -275,9 +274,13 @@ public partial class MainWindow : Window
 
     private void OpenReport(object sender, RoutedEventArgs e)
     {
-        if (report != null && File.Exists(report))
-            Process.Start(new ProcessStartInfo(report) { UseShellExecute = true });
-        else Status.Text = "The saved report has moved. Run another comparison to create a report.";
+        try
+        {
+            if (report != null && File.Exists(report))
+                Process.Start(new ProcessStartInfo(report) { UseShellExecute = true });
+            else Status.Text = "The saved report has moved. Run another comparison to create a report.";
+        }
+        catch (System.ComponentModel.Win32Exception ex) { Status.Text = ex.Message; }
     }
 
     private void PauseLive(object sender, RoutedEventArgs e)
@@ -330,6 +333,8 @@ public partial class MainWindow : Window
         Args("-B", "-u", "-m");
         if (IsCompare)
         {
+            report = null;
+            Report.Visibility = Visibility.Collapsed;
             Args("Beta.run", "--interactive", "--methods", string.Join(",", methods.Where(m => included.Contains(m.id)).Select(m => m.id)), "--suite", suites[Suite.SelectedIndex]);
             if (interviews != null) Args("--interviews", interviews);
             if (Repeat.IsChecked == true) Args("--repeat");

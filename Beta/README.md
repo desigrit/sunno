@@ -23,6 +23,10 @@ Whisper large-v3 is the reference. Turbo and Distil use shorter decoders. Rollin
 
 Parakeet Live and Nemotron Live retain their model state between chunks, consuming new audio once. Parakeet TDT decodes complete phrases. The paired methods use the second model to review completed phrases while streaming continues. Zipformer uses the CPU.
 
+## Inspect the bottleneck
+
+For a separate, unpaced stage breakdown, run `python\python.exe -B -m Beta.profile_whisper control --interviews "C:\Samples\Sunno Interviews.zip" --out stages.json` from the engine folder. This times the first provisional pass and all final phrases with a warm model, including the encoder, text generation and word timing calls. It stores durations and counts without speech or caption text. Choose control, turbo, distil, int8 or trt.
+
 ## Files
 
 Models and NVIDIA libraries download on demand over HTTPS and are checked against pinned SHA-256 digests. Leave 22 GB free for all methods. The private offline kit includes the files in the Offline folder. The first TensorRT build can take several minutes. Keep the app open while it prepares.

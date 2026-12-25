@@ -15,8 +15,6 @@ class Zipformer:
     def __init__(self, settings: Settings, root) -> None:
         import sherpa_onnx
 
-
-
         self.settings = settings
         self._sherpa = sherpa_onnx
         self._cased = False

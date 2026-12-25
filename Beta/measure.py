@@ -1,6 +1,4 @@
 """Sample whole-board NVML counters separately from caption timestamps."""
-import math
-import os
 import statistics
 import threading
 import time
