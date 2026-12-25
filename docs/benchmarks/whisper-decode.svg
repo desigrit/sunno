@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="775" viewBox="0 0 960 775" role="img" aria-labelledby="title desc">
+<title id="title">Whisper processing time per pass</title>
+<desc id="desc">Windows x64 and Mac use different workloads. CPU and accelerator estimates are in milliseconds. The Snapdragon section compares two power settings.</desc>
+<defs><linearGradient id="paper" x1="0" y1="0" x2="0.72" y2="0.35"><stop stop-color="#e7f7f0"/><stop offset="1" stop-color="#f5f8f8"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="775" rx="20" fill="url(#paper)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<g transform="translate(34 26) scale(0.85)">
+<path d="M7 0H25A7 7 0 0 1 32 7V19A7 7 0 0 1 25 26H13L8 35L7 26A7 7 0 0 1 0 19V7A7 7 0 0 1 7 0Z" fill="#128569"/>
+<rect x="5" y="6" width="22" height="3.4" rx="1.7" fill="#effaf6"/>
+<rect x="5" y="12.5" width="22" height="3.4" rx="1.7" fill="#effaf6"/>
+<rect x="5" y="19" width="13" height="3.4" rx="1.7" fill="#effaf6"/>
+</g>
+<text x="70" y="48" font-size="23" fill="#183735" font-weight="700" letter-spacing="-0.7">Sunno</text>
+<line x1="154" y1="31" x2="154" y2="49" stroke="#b6cac5" stroke-width="1"/>
+<text x="170" y="46" font-size="14" fill="#09694e" font-weight="700" letter-spacing="1.6">WHISPER</text>
+<text x="926" y="46" font-size="15" fill="#536a70" text-anchor="end">Processing time   /   milliseconds</text>
+<text x="34" y="104" font-size="37" fill="#173334" font-weight="700" letter-spacing="-1.1">One pass through Whisper</text>
+<text x="34" y="137" font-size="18" fill="#455e64">Compare models within each test. The Windows and Mac workloads differ.</text>
+<line x1="34" y1="159" x2="926" y2="159" stroke="#d8e4e3" stroke-width="1"/>
+<text x="34" y="196" font-size="17" fill="#173334" font-weight="700">Model</text>
+<text x="34" y="222" font-size="15" fill="#455e64">Lower is faster</text>
+<text x="275" y="196" font-size="19" fill="#173334" font-weight="700">Windows x64</text>
+<rect x="275" y="214" width="20" height="7" rx="3.5" fill="#9eb6b9"/>
+<text x="302" y="224" font-size="16" fill="#455e64">i9-14900K</text>
+<rect x="412" y="214" width="20" height="7" rx="3.5" fill="#047357"/>
+<text x="439" y="224" font-size="16" fill="#047357">RTX 8000</text>
+<text x="34" y="270" font-size="18" fill="#173334">Whisper large-v3</text>
+<rect x="275" y="249.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="249.5" width="189.2" height="7" rx="3.5" fill="#9eb6b9"/>
+<text x="567" y="258" font-size="17" fill="#455e64" text-anchor="end">4,400</text>
+<rect x="275" y="272.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="272.5" width="28" height="7" rx="3.5" fill="#047357"/>
+<text x="567" y="281" font-size="17" fill="#047357" font-weight="700" text-anchor="end">650</text>
+<text x="34" y="327" font-size="18" fill="#173334">Distil-Whisper large-v3</text>
+<rect x="275" y="306.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="306.5" width="155.2" height="7" rx="3.5" fill="#9eb6b9"/>
+<text x="567" y="315" font-size="17" fill="#455e64" text-anchor="end">3,610</text>
+<rect x="275" y="329.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="329.5" width="21.5" height="7" rx="3.5" fill="#047357"/>
+<text x="567" y="338" font-size="17" fill="#047357" font-weight="700" text-anchor="end">500</text>
+<text x="34" y="384" font-size="18" fill="#173334">Whisper medium</text>
+<rect x="275" y="363.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="363.5" width="97.2" height="7" rx="3.5" fill="#9eb6b9"/>
+<text x="567" y="372" font-size="17" fill="#455e64" text-anchor="end">2,260</text>
+<rect x="275" y="386.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="386.5" width="23.7" height="7" rx="3.5" fill="#047357"/>
+<text x="567" y="395" font-size="17" fill="#047357" font-weight="700" text-anchor="end">550</text>
+<text x="34" y="441" font-size="18" fill="#173334">Whisper small</text>
+<rect x="275" y="420.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="420.5" width="34.8" height="7" rx="3.5" fill="#9eb6b9"/>
+<text x="567" y="429" font-size="17" fill="#455e64" text-anchor="end">810</text>
+<rect x="275" y="443.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="443.5" width="10.8" height="7" rx="3.5" fill="#047357"/>
+<text x="567" y="452" font-size="17" fill="#047357" font-weight="700" text-anchor="end">250</text>
+<text x="34" y="498" font-size="18" fill="#173334">Whisper base</text>
+<rect x="275" y="477.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="477.5" width="17.4" height="7" rx="3.5" fill="#9eb6b9"/>
+<text x="567" y="486" font-size="17" fill="#455e64" text-anchor="end">405</text>
+<rect x="275" y="500.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="500.5" width="2.4" height="7" rx="1.1825" fill="#047357"/>
+<text x="567" y="509" font-size="17" fill="#047357" font-weight="700" text-anchor="end">55</text>
+<text x="628" y="196" font-size="19" fill="#173334" font-weight="700">Apple M1 Max</text>
+<rect x="628" y="214" width="20" height="7" rx="3.5" fill="#9eb6b9"/>
+<text x="655" y="224" font-size="16" fill="#455e64">CPU</text>
+<rect x="765" y="214" width="20" height="7" rx="3.5" fill="#047357"/>
+<text x="792" y="224" font-size="16" fill="#047357">WhisperKit</text>
+<rect x="628" y="249.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="628" y="249.5" width="201.4" height="7" rx="3.5" fill="#9eb6b9"/>
+<text x="920" y="258" font-size="17" fill="#455e64" text-anchor="end">4,684</text>
+<rect x="628" y="272.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="628" y="272.5" width="107.4" height="7" rx="3.5" fill="#047357"/>
+<text x="920" y="281" font-size="17" fill="#047357" font-weight="700" text-anchor="end">2,497</text>
+<text x="628" y="327" font-size="16" fill="#455e64">No published measurement</text>
+<rect x="628" y="363.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="628" y="363.5" width="115.4" height="7" rx="3.5" fill="#9eb6b9"/>
+<text x="920" y="372" font-size="17" fill="#455e64" text-anchor="end">2,683</text>
+<rect x="628" y="386.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="628" y="386.5" width="58.6" height="7" rx="3.5" fill="#047357"/>
+<text x="920" y="395" font-size="17" fill="#047357" font-weight="700" text-anchor="end">1,362</text>
+<rect x="628" y="420.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="628" y="420.5" width="50.6" height="7" rx="3.5" fill="#9eb6b9"/>
+<text x="920" y="429" font-size="17" fill="#455e64" text-anchor="end">1,177</text>
+<rect x="628" y="443.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="628" y="443.5" width="15.9" height="7" rx="3.5" fill="#047357"/>
+<text x="920" y="452" font-size="17" fill="#047357" font-weight="700" text-anchor="end">370</text>
+<rect x="628" y="477.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="628" y="477.5" width="30" height="7" rx="3.5" fill="#9eb6b9"/>
+<text x="920" y="486" font-size="17" fill="#455e64" text-anchor="end">698</text>
+<rect x="628" y="500.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="628" y="500.5" width="5.8" height="7" rx="2.924" fill="#047357"/>
+<text x="920" y="509" font-size="17" fill="#047357" font-weight="700" text-anchor="end">136</text>
+<line x1="34" y1="535" x2="926" y2="535" stroke="#d8e4e3" stroke-width="1"/>
+<text x="34" y="572" font-size="21" fill="#173334" font-weight="700">Snapdragon X Elite</text>
+<text x="924" y="572" font-size="16" fill="#455e64" text-anchor="end">Native ARM64   /   CPU power settings</text>
+<text x="275" y="606" font-size="16" fill="#455e64" font-weight="700">Balanced</text>
+<text x="34" y="643" font-size="18" fill="#173334">Whisper base</text>
+<rect x="275" y="634.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="634.5" width="186" height="7" rx="3.5" fill="#047357"/>
+<text x="567" y="644" font-size="17" fill="#047357" font-weight="700" text-anchor="end">519</text>
+<text x="34" y="678" font-size="18" fill="#173334">Whisper tiny</text>
+<rect x="275" y="669.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="275" y="669.5" width="72.7" height="7" rx="3.5" fill="#047357"/>
+<text x="567" y="679" font-size="17" fill="#047357" font-weight="700" text-anchor="end">203</text>
+<text x="628" y="606" font-size="16" fill="#455e64" font-weight="700">Best Performance</text>
+<rect x="628" y="634.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="628" y="634.5" width="106.4" height="7" rx="3.5" fill="#047357"/>
+<text x="920" y="644" font-size="17" fill="#047357" font-weight="700" text-anchor="end">297</text>
+<rect x="628" y="669.5" width="215" height="7" rx="3.5" fill="#e1e9e9"/>
+<rect x="628" y="669.5" width="47.3" height="7" rx="3.5" fill="#047357"/>
+<text x="920" y="679" font-size="17" fill="#047357" font-weight="700" text-anchor="end">132</text>
+<line x1="34" y1="702" x2="926" y2="702" stroke="#d8e4e3" stroke-width="1"/>
+<text x="34" y="733" font-size="16" fill="#173334" font-weight="700">Bar scales</text>
+<text x="126" y="733" font-size="16" fill="#455e64">0 to 5,000 ms above and 0 to 600 ms for Snapdragon. The i9 base value is an estimate.</text>
+</g>
+</svg>
