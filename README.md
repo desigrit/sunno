@@ -2,6 +2,8 @@
 
 **Live captions for the conversation in front of you, running entirely on your own PC.**
 
+[Compare speech models](#speech-models) · [Whisper processing time](#whisper-processing-time) · [Mac models](https://github.com/desigrit/sunno-macos#speech-models)
+
 ![Sunno captioning a four person conversation, with each speaker labelled](docs/screenshot.png)
 
 ---
@@ -21,6 +23,96 @@ Read about the [product decisions and model judgment](#product-decisions-and-mod
 [how I worked with AI](#how-i-worked-with-ai), and [what I pushed back on](#what-i-pushed-back-on).
 
 ## What it does
+
+### Speech models
+
+Open **Speech model** in the sidebar. For English on a PC without a dedicated GPU,
+**Kroko** includes punctuation and **Zipformer** gives you plain text. For automatic
+language detection, choose a multilingual Whisper model.
+
+Sunno [requires Windows 10 build 18362 or later](app/Package.appxmanifest). On x64, Whisper
+can use the CPU or an NVIDIA GPU. On native ARM64, it runs through ONNX Runtime GenAI.
+
+| Model (parameters) | Windows build | Download | Languages | What to expect |
+|---|---|---:|---|---|
+| Whisper large-v3 (1.55B) | x64 | 3.09 GB | 100 + Auto | Handles varied accents well, but needs more processing time. |
+| Distil-Whisper large-v3 (756M) | x64 | 1.52 GB | English | Smaller decoder for faster English captions. |
+| Whisper medium (769M) | x64 | 1.53 GB | 99 + Auto | Multilingual at about the size of Distil-Whisper. |
+| Whisper small (244M) | x64 | 490 MB | 99 + Auto | Less work per phrase than medium. |
+| Whisper base (74M) | x64 | 145 MB | 99 + Auto | Smallest multilingual x64 download. |
+| Whisper base (74M) | ARM64 | 202 MB | 99 + Auto | Larger ARM64 model for multilingual speech. |
+| Whisper tiny (39M) | ARM64 | 129 MB | 99 + Auto | Smaller download, with more risk of missed words. |
+| Zipformer | x64, ARM64 | 69 MB | English | Streams on CPU in lowercase without punctuation. |
+| Kroko | x64, ARM64 | 68 MB | English | Streams on CPU with capitals and punctuation. |
+| Moonshine Tiny Streaming (34M) | x64 | 43 MB | English | Smallest CPU streaming download. |
+| Moonshine Small Streaming (123M) | x64 | 136 MB | English | Streams on CPU with a larger model than Tiny. |
+| Moonshine Medium Streaming (245M) | x64 | 257 MB | English | Largest Moonshine model. Streams on CPU. |
+| Windows AI Speech | x64, ARM64 | Windows-managed | English | Requires a supported PC and a non-Store build. |
+
+Moonshine and Windows AI Speech are experimental. Downloads are estimates from the
+[model picker](server/models.py), including the
+[ARM64](server/arm_whisper.py) and [experimental](server/experimental_models.py) options.
+Parameter counts (M for millions, B for billions) come from [Whisper](https://github.com/openai/whisper#available-models-and-languages),
+[Distil-Whisper](https://huggingface.co/distil-whisper/distil-large-v3) and
+[Moonshine](https://github.com/moonshine-ai/moonshine/blob/main/docs/models/available-models.md).
+
+### Whisper processing time
+
+On a Core i9-14900K, moving from Whisper medium to small saves about **1.45 seconds**
+per pass. On an M1 Max with WhisperKit, it saves about **one second**. A shorter pass
+leaves more time for the next caption.
+
+| Model | Windows CPU | Windows GPU | Mac CPU | Mac WhisperKit |
+|---|---:|---:|---:|---:|
+| Whisper large-v3 | 4,400 ms | 650 ms | 4,684 ms | 2,497 ms |
+| Distil-Whisper large-v3 | 3,610 ms | 500 ms | No data | No data |
+| Whisper medium | 2,260 ms | 550 ms | 2,683 ms | 1,362 ms |
+| Whisper small | 810 ms | 250 ms | 1,177 ms | 370 ms |
+| Whisper base | 405 ms | 55 ms | 698 ms | 136 ms |
+
+These are times for a single decode. Live caption delay also includes waiting for speech
+and updating the text. Compare models within a column because the Windows and Mac
+tests used different clips and settings.
+
+- [Windows reference times](https://github.com/desigrit/sunno/blob/master/server/hardware.py) come from the model picker. They use a Core i9-14900K (16 threads, INT8) and a Quadro RTX 8000 (CUDA, FP16) with clips lasting 2, 4 and 8 seconds. The base CPU time is an estimate.
+- [Mac measurements](https://github.com/desigrit/sunno-macos/blob/main/docs/MACOS-PORT.md#whisperkit-measured) use the same six seconds of speech on an M1 Max for both CTranslate2 on the CPU and WhisperKit with the GPU and Neural Engine.
+
+On [Snapdragon X Elite](bench/results/README.md#mean-decode-ms-budget-1000-ms), Whisper tiny
+averaged **203 ms** and base **519 ms** in Balanced mode. In Best Performance mode,
+tiny averaged **132 ms** and base **297 ms**.
+
+<details>
+<summary>Compare memory use, word errors and Moonshine caption delay on Windows</summary>
+
+The [public speech test](bench/results/README.md#accuracy-and-memory-sanity-checks) uses
+200 words read by one speaker. Each word error changes the score by half a percentage point.
+Peak memory covers the speech recognition process alone. The app, speaker labels and GPU
+memory add to that figure.
+
+| Model | Peak process RAM | Word error rate |
+|---|---:|---:|
+| Whisper large-v3 | 3,332 MiB | 5.0% |
+| Distil-Whisper large-v3 | 1,828 MiB | 7.5% |
+| Whisper small | 745 MiB | 9.5% |
+| Whisper base | 356 MiB | 10.5% |
+| Zipformer | 225 MiB | 5.0% |
+| Kroko | 248 MiB | 9.5% |
+| Moonshine Tiny | 255 MiB | 12.5% |
+| Moonshine Small | 431 MiB | 6.5% |
+| Moonshine Medium | 595 MiB | 5.5% |
+
+The [Moonshine replay](bench/results/README.md#2026-10-05-moonshine-caption-processing-delay)
+used a Core i9-14900K and three English clips, each played three times after warm-up.
+The two medians measure the wait for the first caption after speech starts and the wait
+for the final caption after speech ends.
+
+| Model | First caption | Final after speech ends |
+|---|---:|---:|
+| Moonshine Tiny | 0.64 s | 1.64 s |
+| Moonshine Small | 1.10 s | 3.94 s |
+| Moonshine Medium | 1.53 s | 6.07 s |
+
+</details>
 
 ### Spoken language and translation
 
@@ -210,8 +302,8 @@ Change the folder in Settings. A few things worth knowing:
 
 **Option B: From source** - see [Building](#building) below.
 
-On first run Sunno downloads a speech model. Whisper large-v3 is roughly 3 GB; the streaming
-models are under 70 MB. On a PC with an NVIDIA graphics card it also fetches about 450 MB of
+On first run Sunno downloads a speech model. Whisper large-v3 is roughly 3 GB.
+Zipformer and Kroko are each under 70 MB. On a PC with an NVIDIA graphics card it also fetches about 450 MB of
 CUDA libraries, once, alongside the model. Those used to ship inside the installer, which
 made it 828 MB larger for every PC including the ones that can never use them. Downloading
 models and checking for app updates need an internet connection; captioning does not.
