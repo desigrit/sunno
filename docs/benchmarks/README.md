@@ -118,9 +118,13 @@ of one model call. Live word lag includes the time between calls and later corre
 - [Windows reference times](https://github.com/desigrit/sunno/blob/master/server/hardware.py) come from the model picker. They use a Core i9-14900K (16 threads, INT8) and a Quadro RTX 8000 (CUDA, FP16) with clips lasting 2, 4 and 8 seconds. The base CPU time is an estimate.
 - [Mac measurements](https://github.com/desigrit/sunno-macos/blob/main/docs/MACOS-PORT.md#whisperkit-measured) use the same six seconds of speech on an M1 Max for both CTranslate2 on the CPU and WhisperKit with the GPU and Neural Engine.
 
-On [Snapdragon X Elite](https://github.com/desigrit/sunno/blob/master/bench/results/README.md#mean-decode-ms-budget-1000-ms), Whisper tiny
-averaged **203 ms** and base **519 ms** in Balanced mode. In Best Performance mode,
-tiny averaged **132 ms** and base **297 ms**.
+The [Snapdragon X Elite test](https://github.com/desigrit/sunno/blob/master/bench/results/README.md#mean-decode-ms-budget-1000-ms)
+measured mean decode time under two CPU power settings.
+
+| Snapdragon X Elite | Balanced | Best Performance |
+|---|---:|---:|
+| Whisper base | 519 ms | 297 ms |
+| Whisper tiny | 203 ms | 132 ms |
 
 ### Earlier speech and memory tests
 
@@ -152,3 +156,14 @@ the wait for the final caption after speech ends.
 | Moonshine Tiny | 0.64 s | 1.64 s | 0.51 s | 0.55 s |
 | Moonshine Small | 1.10 s | 3.94 s | 0.54 s | 0.57 s |
 | Moonshine Medium | 1.53 s | 6.07 s | 0.56 s | 0.62 s |
+
+## Rebuild the figures
+
+[render.py](render.py) reads the aggregate CSV and the specification and timing tables
+on this page. Run it from this directory with Python 3.12 and Matplotlib 3.10.8.
+
+```sh
+python render.py
+```
+
+Add `--png` to export high-resolution PNGs alongside the five SVGs.

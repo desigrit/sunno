@@ -38,9 +38,9 @@ Each median includes only matches among 101 timed reference words.
 <details>
 <summary>All 32 runs by platform</summary>
 
-First text measures the delay from speech onset to the first caption. The line for each method
-extends from median word latency to the 95th percentile (p95). In paired methods, the first
-model supplies live captions and the second reviews completed phrases.
+The rust bars show median word latency. The p95 column shows the 95th percentile.
+The green bars show how many of the 101 timed words matched. In paired methods,
+the first model supplies live captions and the second reviews completed phrases.
 
 ![All 17 Windows results ordered by median word latency. Distil-Whisper recorded 297 ms median latency and 683 ms at p95, matching 100 of 101 words.](docs/benchmarks/windows-runs.svg)
 
