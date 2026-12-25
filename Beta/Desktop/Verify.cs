@@ -32,6 +32,14 @@ public partial class MainWindow
             }
             if (Choices.Children.Count != 17 || !Action.IsEnabled) throw new InvalidOperationException("Live choices unavailable.");
             await Capture("live");
+            Feedback(Action);
+            Receive("""{"type":"status","state":"listening"}""");
+            if (Bands.Children.Count != 6) throw new InvalidOperationException("Missing listening indicator.");
+            await Capture("listening");
+            paused = true;
+            UpdateVoice();
+            if (Bands.Children.Count != 0 || Voice.IsVisible) throw new InvalidOperationException("Listening indicator still active.");
+            paused = listening = false;
             for (int i = 1; i <= 28; i++) Caption("final", i, "Speech is easier to follow when captions keep up with the conversation.");
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             Scroll.ScrollToVerticalOffset(35);
@@ -51,6 +59,7 @@ public partial class MainWindow
             Height = 640;
             Compare.IsChecked = true;
             await Capture("compare");
+            Feedback(Choose, new Point(15, 18));
             SelectAll(this, new RoutedEventArgs());
             if (Action.IsEnabled) throw new InvalidOperationException("An empty selection can run.");
             Preset.SelectedIndex = 3;

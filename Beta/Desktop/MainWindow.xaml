@@ -128,7 +128,12 @@
   </Grid>
   <Border Grid.Row="2" Grid.Column="1" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Padding="22,14,22,18" MinHeight="103">
    <StackPanel>
-    <TextBlock x:Name="Status" Style="{StaticResource Muted}" Text="Ready" Margin="0,0,0,10" MaxHeight="60"/>
+    <DockPanel Margin="0,0,0,10">
+     <Viewbox x:Name="Voice" Width="25" Height="20" Margin="0,0,7,0" Visibility="Collapsed" IsHitTestVisible="False">
+      <Canvas x:Name="Bands" Width="40" Height="32"/>
+     </Viewbox>
+     <TextBlock x:Name="Status" Style="{StaticResource Muted}" Text="Ready" VerticalAlignment="Center" MaxHeight="60"/>
+    </DockPanel>
     <DockPanel LastChildFill="False">
      <ComboBox x:Name="SourceBox" MinWidth="182" SelectedIndex="0" VerticalAlignment="Center" AutomationProperties.Name="Audio source">
       <ComboBoxItem>System audio</ComboBoxItem><ComboBoxItem>Microphone</ComboBoxItem><ComboBoxItem>Both</ComboBoxItem>

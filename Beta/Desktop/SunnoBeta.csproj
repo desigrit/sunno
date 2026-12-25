@@ -19,6 +19,7 @@
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Motion/*.json" LogicalName="SunnoBeta.%(Filename).json"/>
     <Content Include="../methods.json" Link="engine/Beta/methods.json" CopyToOutputDirectory="PreserveNewest"/>
   </ItemGroup>
 </Project>

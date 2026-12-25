@@ -47,7 +47,7 @@ public partial class MainWindow : Window
             Compare.IsChecked = true;
         }
         included.UnionWith(methods.Select(m => m.id));
-        AddHandler(ButtonBase.ClickEvent, new RoutedEventHandler(Feedback), true);
+        BindMotion();
         ready = true;
         UpdateView();
         Loaded += (_, _) => VerifyIfRequested();
@@ -219,6 +219,8 @@ public partial class MainWindow : Window
         Action.IsEnabled = !stopping && (active || !IsCompare || included.Count != 0);
         Action.Content = active ? stopping ? "Stopping…" : "_Stop" : IsCompare ? "_Run comparison" : "_Start";
         EmptyTitle.Text = active ? paused ? "Paused" : "Waiting for speech" : "Live English captions";
+        if (!active || paused || stopping) listening = false;
+        UpdateVoice();
         Hint.Text = active ? paused ? "Resume when you’re ready." : "Captions will appear here." : "Choose your audio source and press Start.";
     }
 
@@ -396,7 +398,9 @@ public partial class MainWindow : Window
                 Status.Text = Get("message").Length > 0 ? Get("message") : paused ? "Paused" : Get("state");
                 break;
             case "status":
-                if (Get("state") == "listening") Status.Text = "Listening";
+                listening = Get("state") == "listening" && !paused && !stopping;
+                UpdateVoice();
+                if (listening) Status.Text = "Listening";
                 else if (paused) Status.Text = "Paused";
                 break;
             case "failure": case "done": case "error": case "progress":
