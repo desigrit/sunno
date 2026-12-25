@@ -1,0 +1,55 @@
+name: Windows caption beta
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'Beta/**'
+      - '.github/workflows/windows-beta.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: windows-2025
+    timeout-minutes: 23
+    env:
+      PYTHONUTF8: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build portable archive
+        run: python -B Beta/package.py dist/app
+      - name: Verify the packaged Python runtime and public clips
+        run: |
+          Copy-Item Beta/tests.py dist/app/engine/Beta/tests.py
+          dist/app/engine/python/python.exe -B -m Beta.tests
+      - name: Start the packaged interface and run a CPU comparison
+        run: |
+          $verify = Join-Path $PWD 'evidence'
+          $test = Start-Process -FilePath (Resolve-Path 'dist/app/Sunno Beta.exe') -ArgumentList @('--verify', $verify) -WindowStyle Hidden -PassThru
+          if (-not $test.WaitForExit(240000)) { throw 'Desktop verification timed out' }
+          if ($test.ExitCode) {
+            if (Test-Path evidence/error.txt) { Get-Content evidence/error.txt }
+            throw "Desktop test failed with code $($test.ExitCode)"
+          }
+          if (-not (Test-Path evidence/Report.html)) { throw 'Missing report' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beta-evidence
+          path: evidence/
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beta-x64
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error

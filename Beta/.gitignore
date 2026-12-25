@@ -1,0 +1,10 @@
+Desktop/bin/
+Desktop/obj/
+*.zip
+*.wav
+!Corpus/EDACC-*.wav
+*.log
+*.plan
+Report.html
+results.json
+dist/
