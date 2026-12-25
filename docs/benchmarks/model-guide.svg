@@ -1,196 +1,156 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="940" viewBox="0 0 960 940" role="img" aria-labelledby="title desc">
-<title id="title">Speech models in Sunno for Windows and Mac</title>
-<desc id="desc">Each row lists parameter count where known, approximate model download size, speech languages, and availability on Windows x64, Windows ARM64 and Apple silicon.</desc>
-<defs><linearGradient id="paper" x1="0" y1="0" x2="0.72" y2="0.35"><stop stop-color="#e7f7f0"/><stop offset="1" stop-color="#f5f8f8"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="940" rx="20" fill="url(#paper)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="772" viewBox="0 0 960 772" role="img" aria-labelledby="title desc">
+<title id="title">Speech model compatibility</title>
+<desc id="desc">Parameter counts, approximate download sizes, languages and availability on Windows x64, Windows ARM64 and Apple silicon. Check marks indicate support.</desc>
+<rect x="0" y="0" width="960" height="772" rx="0" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<g transform="translate(34 26) scale(0.85)">
-<path d="M7 0H25A7 7 0 0 1 32 7V19A7 7 0 0 1 25 26H13L8 35L7 26A7 7 0 0 1 0 19V7A7 7 0 0 1 7 0Z" fill="#128569"/>
-<rect x="5" y="6" width="22" height="3.4" rx="1.7" fill="#effaf6"/>
-<rect x="5" y="12.5" width="22" height="3.4" rx="1.7" fill="#effaf6"/>
-<rect x="5" y="19" width="13" height="3.4" rx="1.7" fill="#effaf6"/>
-</g>
-<text x="70" y="48" font-size="23" fill="#183735" font-weight="700" letter-spacing="-0.7">Sunno</text>
-<line x1="154" y1="31" x2="154" y2="49" stroke="#b6cac5" stroke-width="1"/>
-<text x="170" y="46" font-size="14" fill="#09694e" font-weight="700" letter-spacing="1.6">SPEECH MODELS</text>
-<text x="926" y="46" font-size="15" fill="#536a70" text-anchor="end">Windows   /   macOS</text>
-<text x="34" y="105" font-size="37" fill="#173334" font-weight="700" letter-spacing="-1.25">Which models run on my device?</text>
-<text x="35" y="137" font-size="18" fill="#4a6668">Approximate model downloads. A check marks a supported build.</text>
-<line x1="34" y1="160" x2="926" y2="160" stroke="#c5d8d5" stroke-width="1"/>
-<text x="34" y="204" font-size="16" fill="#173334" font-weight="700">Model</text>
-<text x="337" y="204" font-size="16" fill="#173334" font-weight="700" text-anchor="end">Parameters</text>
-<text x="364" y="204" font-size="16" fill="#173334" font-weight="700">Download</text>
-<text x="588" y="204" font-size="16" fill="#173334" font-weight="700">Languages</text>
-<text x="792" y="183" font-size="15" fill="#4a6668" font-weight="700" text-anchor="middle">Windows</text>
-<text x="897" y="183" font-size="15" fill="#4a6668" font-weight="700" text-anchor="middle">Mac</text>
-<text x="754" y="205" font-size="15" fill="#173334" font-weight="700" text-anchor="middle">x64</text>
-<text x="830" y="205" font-size="15" fill="#173334" font-weight="700" text-anchor="middle">ARM64</text>
-<text x="897" y="205" font-size="15" fill="#173334" font-weight="700" text-anchor="middle">M1+</text>
-<line x1="34" y1="218" x2="926" y2="218" stroke="#c5d8d5" stroke-width="1"/>
-<rect x="34" y="235" width="5" height="13" rx="2.5" fill="#097157"/>
-<text x="49" y="246" font-size="14" fill="#097157" font-weight="700" letter-spacing="1.45">WHISPER</text>
-<text x="34" y="280" font-size="17" fill="#173334">Whisper large-v3</text>
-<text x="336" y="280" font-size="17" fill="#4a6668" text-anchor="end">1.55B</text>
-<rect x="364" y="270" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="270" width="108" height="8" rx="4" fill="#097157"/>
-<text x="566" y="280" font-size="17" fill="#173334" font-weight="700" text-anchor="end">3.09 GB</text>
-<text x="588" y="280" font-size="16" fill="#173334">100 + Auto</text>
-<circle cx="754" cy="274" r="11" fill="#cdeee3"/>
-<path d="M749.4 274l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="824" y1="274" x2="836" y2="274" stroke="#98acad" stroke-width="1.6"/>
-<circle cx="897" cy="274" r="11" fill="#cdeee3"/>
-<path d="M892.4 274l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="314" font-size="17" fill="#173334">Distil-Whisper large-v3</text>
-<text x="336" y="314" font-size="17" fill="#4a6668" text-anchor="end">756M</text>
-<rect x="364" y="304" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="304" width="53.1" height="8" rx="4" fill="#097157"/>
-<text x="566" y="314" font-size="17" fill="#173334" font-weight="700" text-anchor="end">1.52 GB</text>
-<text x="588" y="314" font-size="16" fill="#173334">English</text>
-<circle cx="754" cy="308" r="11" fill="#cdeee3"/>
-<path d="M749.4 308l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="824" y1="308" x2="836" y2="308" stroke="#98acad" stroke-width="1.6"/>
-<circle cx="897" cy="308" r="11" fill="#cdeee3"/>
-<path d="M892.4 308l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="348" font-size="17" fill="#173334">Whisper medium</text>
-<text x="336" y="348" font-size="17" fill="#4a6668" text-anchor="end">769M</text>
-<rect x="364" y="338" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="338" width="53.5" height="8" rx="4" fill="#097157"/>
-<text x="566" y="348" font-size="17" fill="#173334" font-weight="700" text-anchor="end">1.53 GB</text>
-<text x="588" y="348" font-size="16" fill="#173334">99 + Auto</text>
-<circle cx="754" cy="342" r="11" fill="#cdeee3"/>
-<path d="M749.4 342l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="824" y1="342" x2="836" y2="342" stroke="#98acad" stroke-width="1.6"/>
-<circle cx="897" cy="342" r="11" fill="#cdeee3"/>
-<path d="M892.4 342l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="382" font-size="17" fill="#173334">Whisper small</text>
-<text x="336" y="382" font-size="17" fill="#4a6668" text-anchor="end">244M</text>
-<rect x="364" y="372" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="372" width="17.1" height="8" rx="4" fill="#097157"/>
-<text x="566" y="382" font-size="17" fill="#173334" font-weight="700" text-anchor="end">490 MB</text>
-<text x="588" y="382" font-size="16" fill="#173334">99 + Auto</text>
-<circle cx="754" cy="376" r="11" fill="#cdeee3"/>
-<path d="M749.4 376l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="824" y1="376" x2="836" y2="376" stroke="#98acad" stroke-width="1.6"/>
-<circle cx="897" cy="376" r="11" fill="#cdeee3"/>
-<path d="M892.4 376l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="416" font-size="17" fill="#173334">Whisper base</text>
-<text x="336" y="416" font-size="17" fill="#4a6668" text-anchor="end">74M</text>
-<rect x="364" y="406" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="406" width="5.1" height="8" rx="2.5339805825242716" fill="#097157"/>
-<text x="566" y="416" font-size="17" fill="#173334" font-weight="700" text-anchor="end">145 MB</text>
-<text x="588" y="416" font-size="16" fill="#173334">99 + Auto</text>
-<circle cx="754" cy="410" r="11" fill="#cdeee3"/>
-<path d="M749.4 410l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="824" y1="410" x2="836" y2="410" stroke="#98acad" stroke-width="1.6"/>
-<circle cx="897" cy="410" r="11" fill="#cdeee3"/>
-<path d="M892.4 410l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="450" font-size="17" fill="#173334">Whisper base · ONNX</text>
-<text x="336" y="450" font-size="17" fill="#4a6668" text-anchor="end">74M</text>
-<rect x="364" y="440" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="440" width="7.1" height="8" rx="3.530097087378641" fill="#097157"/>
-<text x="566" y="450" font-size="17" fill="#173334" font-weight="700" text-anchor="end">202 MB</text>
-<text x="588" y="450" font-size="16" fill="#173334">99 + Auto</text>
-<line x1="748" y1="444" x2="760" y2="444" stroke="#98acad" stroke-width="1.6"/>
-<circle cx="830" cy="444" r="11" fill="#cdeee3"/>
-<path d="M825.4 444l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="891" y1="444" x2="903" y2="444" stroke="#98acad" stroke-width="1.6"/>
-<text x="34" y="484" font-size="17" fill="#173334">Whisper tiny · ONNX</text>
-<text x="336" y="484" font-size="17" fill="#4a6668" text-anchor="end">39M</text>
-<rect x="364" y="474" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="474" width="4.5" height="8" rx="2.254368932038835" fill="#097157"/>
-<text x="566" y="484" font-size="17" fill="#173334" font-weight="700" text-anchor="end">129 MB</text>
-<text x="588" y="484" font-size="16" fill="#173334">99 + Auto</text>
-<line x1="748" y1="478" x2="760" y2="478" stroke="#98acad" stroke-width="1.6"/>
-<circle cx="830" cy="478" r="11" fill="#cdeee3"/>
-<path d="M825.4 478l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="891" y1="478" x2="903" y2="478" stroke="#98acad" stroke-width="1.6"/>
-<rect x="34" y="508" width="5" height="13" rx="2.5" fill="#097157"/>
-<text x="49" y="519" font-size="14" fill="#097157" font-weight="700" letter-spacing="1.45">CPU STREAMING</text>
-<text x="34" y="553" font-size="17" fill="#173334">Zipformer</text>
-<line x1="323" y1="547" x2="335" y2="547" stroke="#84999b" stroke-width="1.5"/>
-<rect x="364" y="543" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="543" width="2.4" height="8" rx="1.2058252427184466" fill="#097157"/>
-<text x="566" y="553" font-size="17" fill="#173334" font-weight="700" text-anchor="end">69 MB</text>
-<text x="588" y="553" font-size="16" fill="#173334">English</text>
-<circle cx="754" cy="547" r="11" fill="#cdeee3"/>
-<path d="M749.4 547l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="830" cy="547" r="11" fill="#cdeee3"/>
-<path d="M825.4 547l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="897" cy="547" r="11" fill="#cdeee3"/>
-<path d="M892.4 547l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="587" font-size="17" fill="#173334">Kroko</text>
-<line x1="323" y1="581" x2="335" y2="581" stroke="#84999b" stroke-width="1.5"/>
-<rect x="364" y="577" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="577" width="2.4" height="8" rx="1.1883495145631067" fill="#097157"/>
-<text x="566" y="587" font-size="17" fill="#173334" font-weight="700" text-anchor="end">68 MB</text>
-<text x="588" y="587" font-size="16" fill="#173334">English</text>
-<circle cx="754" cy="581" r="11" fill="#cdeee3"/>
-<path d="M749.4 581l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="830" cy="581" r="11" fill="#cdeee3"/>
-<path d="M825.4 581l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="897" cy="581" r="11" fill="#cdeee3"/>
-<path d="M892.4 581l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="621" font-size="17" fill="#173334">Moonshine Tiny</text>
-<text x="336" y="621" font-size="17" fill="#4a6668" text-anchor="end">34M</text>
-<rect x="364" y="611" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="611" width="1.5" height="8" rx="0.7514563106796116" fill="#097157"/>
-<text x="566" y="621" font-size="17" fill="#173334" font-weight="700" text-anchor="end">43 MB</text>
-<text x="588" y="621" font-size="16" fill="#173334">English</text>
-<circle cx="754" cy="615" r="11" fill="#cdeee3"/>
-<path d="M749.4 615l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="824" y1="615" x2="836" y2="615" stroke="#98acad" stroke-width="1.6"/>
-<line x1="891" y1="615" x2="903" y2="615" stroke="#98acad" stroke-width="1.6"/>
-<text x="34" y="655" font-size="17" fill="#173334">Moonshine Small</text>
-<text x="336" y="655" font-size="17" fill="#4a6668" text-anchor="end">123M</text>
-<rect x="364" y="645" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="645" width="4.8" height="8" rx="2.3766990291262133" fill="#097157"/>
-<text x="566" y="655" font-size="17" fill="#173334" font-weight="700" text-anchor="end">136 MB</text>
-<text x="588" y="655" font-size="16" fill="#173334">English</text>
-<circle cx="754" cy="649" r="11" fill="#cdeee3"/>
-<path d="M749.4 649l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="824" y1="649" x2="836" y2="649" stroke="#98acad" stroke-width="1.6"/>
-<line x1="891" y1="649" x2="903" y2="649" stroke="#98acad" stroke-width="1.6"/>
-<text x="34" y="689" font-size="17" fill="#173334">Moonshine Medium</text>
-<text x="336" y="689" font-size="17" fill="#4a6668" text-anchor="end">245M</text>
-<rect x="364" y="679" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="679" width="9" height="8" rx="4" fill="#097157"/>
-<text x="566" y="689" font-size="17" fill="#173334" font-weight="700" text-anchor="end">257 MB</text>
-<text x="588" y="689" font-size="16" fill="#173334">English</text>
-<circle cx="754" cy="683" r="11" fill="#cdeee3"/>
-<path d="M749.4 683l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="824" y1="683" x2="836" y2="683" stroke="#98acad" stroke-width="1.6"/>
-<line x1="891" y1="683" x2="903" y2="683" stroke="#98acad" stroke-width="1.6"/>
-<rect x="34" y="713" width="5" height="13" rx="2.5" fill="#097157"/>
-<text x="49" y="724" font-size="14" fill="#097157" font-weight="700" letter-spacing="1.45">SYSTEM SPEECH</text>
-<text x="34" y="758" font-size="17" fill="#173334">Windows AI Speech</text>
-<line x1="323" y1="752" x2="335" y2="752" stroke="#84999b" stroke-width="1.5"/>
-<text x="566" y="758" font-size="16" fill="#4a6668" text-anchor="end">OS-managed</text>
-<text x="588" y="758" font-size="16" fill="#173334">English</text>
-<circle cx="754" cy="752" r="11" fill="#cdeee3"/>
-<path d="M749.4 752l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="830" cy="752" r="11" fill="#cdeee3"/>
-<path d="M825.4 752l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="891" y1="752" x2="903" y2="752" stroke="#98acad" stroke-width="1.6"/>
-<text x="34" y="792" font-size="17" fill="#173334">Apple Speech</text>
-<line x1="323" y1="786" x2="335" y2="786" stroke="#84999b" stroke-width="1.5"/>
-<text x="566" y="792" font-size="16" fill="#4a6668" text-anchor="end">OS-managed</text>
-<text x="588" y="792" font-size="16" fill="#173334">Apple locales</text>
-<line x1="748" y1="786" x2="760" y2="786" stroke="#98acad" stroke-width="1.6"/>
-<line x1="824" y1="786" x2="836" y2="786" stroke="#98acad" stroke-width="1.6"/>
-<circle cx="897" cy="786" r="11" fill="#cdeee3"/>
-<path d="M892.4 786l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="826" font-size="17" fill="#173334">Apple Speech + Whisper</text>
-<line x1="323" y1="820" x2="335" y2="820" stroke="#84999b" stroke-width="1.5"/>
-<rect x="364" y="816" width="108" height="8" rx="4" fill="#dae5e4"/>
-<rect x="364" y="816" width="108" height="8" rx="4" fill="#097157"/>
-<text x="566" y="826" font-size="17" fill="#173334" font-weight="700" text-anchor="end">+ 3.09 GB</text>
-<text x="588" y="826" font-size="16" fill="#173334">Shared locales</text>
-<line x1="748" y1="820" x2="760" y2="820" stroke="#98acad" stroke-width="1.6"/>
-<line x1="824" y1="820" x2="836" y2="820" stroke="#98acad" stroke-width="1.6"/>
-<circle cx="897" cy="820" r="11" fill="#cdeee3"/>
-<path d="M892.4 820l3.3 3.5 6.6 -7.4" fill="none" stroke="#097157" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="34" y1="849" x2="926" y2="849" stroke="#c5d8d5" stroke-width="1"/>
-<text x="35" y="878" font-size="16" fill="#4a6668">Apple Speech needs macOS 26 or later. The hybrid adds Whisper large-v3 for corrections.</text>
-<text x="35" y="905" font-size="16" fill="#4a6668">Moonshine and Windows AI Speech are experimental. The Store build excludes Windows AI Speech.</text>
+<text x="24" y="42" font-size="26" fill="#192737" font-weight="700" letter-spacing="-0.6">Speech model compatibility</text>
+<text x="24" y="108" font-size="16" fill="#596b7c">Model</text>
+<text x="345" y="108" font-size="16" fill="#596b7c" text-anchor="end">Parameters</text>
+<text x="375" y="108" font-size="16" fill="#596b7c">Download</text>
+<text x="581" y="108" font-size="16" fill="#596b7c">Languages</text>
+<text x="797" y="76" font-size="16" fill="#20796e" font-weight="700" text-anchor="middle">Windows</text>
+<text x="915" y="76" font-size="16" fill="#5169a4" font-weight="700" text-anchor="middle">Mac</text>
+<line x1="726" y1="86" x2="868" y2="86" stroke="#dee5e8" stroke-width="1"/>
+<line x1="891" y1="86" x2="938" y2="86" stroke="#dee5e8" stroke-width="1"/>
+<text x="759" y="108" font-size="15" fill="#596b7c" text-anchor="middle">x64</text>
+<text x="835" y="108" font-size="15" fill="#596b7c" text-anchor="middle">ARM64</text>
+<text x="915" y="108" font-size="15" fill="#596b7c" text-anchor="middle">M1+</text>
+<line x1="24" y1="121" x2="936" y2="121" stroke="#dee5e8" stroke-width="1"/>
+<text x="24" y="154" font-size="17" fill="#192737">Whisper large-v3</text>
+<text x="345" y="154" font-size="17" fill="#39495c" text-anchor="end">1.55B</text>
+<rect x="375" y="144.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="144.5" width="92" height="7" rx="2" fill="#788da1"/>
+<text x="555" y="154" font-size="17" fill="#39495c" text-anchor="end">3.09 GB</text>
+<text x="581" y="154" font-size="16" fill="#39495c">100 + Auto</text>
+<path d="M752.7 148l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="830" y1="148" x2="840" y2="148" stroke="#b4bfc8" stroke-width="1.45"/>
+<path d="M908.7 148l4.5 4.5 8 -9.4" fill="none" stroke="#5169a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="189" font-size="17" fill="#192737">Distil-Whisper large-v3</text>
+<text x="345" y="189" font-size="17" fill="#39495c" text-anchor="end">756M</text>
+<rect x="375" y="179.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="179.5" width="45.3" height="7" rx="2" fill="#788da1"/>
+<text x="555" y="189" font-size="17" fill="#39495c" text-anchor="end">1.52 GB</text>
+<text x="581" y="189" font-size="16" fill="#39495c">English</text>
+<path d="M752.7 183l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="830" y1="183" x2="840" y2="183" stroke="#b4bfc8" stroke-width="1.45"/>
+<path d="M908.7 183l4.5 4.5 8 -9.4" fill="none" stroke="#5169a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="224" font-size="17" fill="#192737">Whisper medium</text>
+<text x="345" y="224" font-size="17" fill="#39495c" text-anchor="end">769M</text>
+<rect x="375" y="214.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="214.5" width="45.6" height="7" rx="2" fill="#788da1"/>
+<text x="555" y="224" font-size="17" fill="#39495c" text-anchor="end">1.53 GB</text>
+<text x="581" y="224" font-size="16" fill="#39495c">99 + Auto</text>
+<path d="M752.7 218l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="830" y1="218" x2="840" y2="218" stroke="#b4bfc8" stroke-width="1.45"/>
+<path d="M908.7 218l4.5 4.5 8 -9.4" fill="none" stroke="#5169a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="259" font-size="17" fill="#192737">Whisper small</text>
+<text x="345" y="259" font-size="17" fill="#39495c" text-anchor="end">244M</text>
+<rect x="375" y="249.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="249.5" width="14.6" height="7" rx="2" fill="#788da1"/>
+<text x="555" y="259" font-size="17" fill="#39495c" text-anchor="end">490 MB</text>
+<text x="581" y="259" font-size="16" fill="#39495c">99 + Auto</text>
+<path d="M752.7 253l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="830" y1="253" x2="840" y2="253" stroke="#b4bfc8" stroke-width="1.45"/>
+<path d="M908.7 253l4.5 4.5 8 -9.4" fill="none" stroke="#5169a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="294" font-size="17" fill="#192737">Whisper base</text>
+<text x="345" y="294" font-size="17" fill="#39495c" text-anchor="end">74M</text>
+<rect x="375" y="284.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="284.5" width="4.3" height="7" rx="2" fill="#788da1"/>
+<text x="555" y="294" font-size="17" fill="#39495c" text-anchor="end">145 MB</text>
+<text x="581" y="294" font-size="16" fill="#39495c">99 + Auto</text>
+<path d="M752.7 288l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="830" y1="288" x2="840" y2="288" stroke="#b4bfc8" stroke-width="1.45"/>
+<path d="M908.7 288l4.5 4.5 8 -9.4" fill="none" stroke="#5169a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="329" font-size="17" fill="#192737">Whisper base · ONNX</text>
+<text x="345" y="329" font-size="17" fill="#39495c" text-anchor="end">74M</text>
+<rect x="375" y="319.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="319.5" width="6" height="7" rx="2" fill="#788da1"/>
+<text x="555" y="329" font-size="17" fill="#39495c" text-anchor="end">202 MB</text>
+<text x="581" y="329" font-size="16" fill="#39495c">99 + Auto</text>
+<line x1="754" y1="323" x2="764" y2="323" stroke="#b4bfc8" stroke-width="1.45"/>
+<path d="M828.7 323l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="910" y1="323" x2="920" y2="323" stroke="#b4bfc8" stroke-width="1.45"/>
+<text x="24" y="364" font-size="17" fill="#192737">Whisper tiny · ONNX</text>
+<text x="345" y="364" font-size="17" fill="#39495c" text-anchor="end">39M</text>
+<rect x="375" y="354.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="354.5" width="3.8" height="7" rx="1.920388349514563" fill="#788da1"/>
+<text x="555" y="364" font-size="17" fill="#39495c" text-anchor="end">129 MB</text>
+<text x="581" y="364" font-size="16" fill="#39495c">99 + Auto</text>
+<line x1="754" y1="358" x2="764" y2="358" stroke="#b4bfc8" stroke-width="1.45"/>
+<path d="M828.7 358l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="910" y1="358" x2="920" y2="358" stroke="#b4bfc8" stroke-width="1.45"/>
+<line x1="24" y1="379" x2="936" y2="379" stroke="#dee5e8" stroke-width="1"/>
+<text x="24" y="410" font-size="17" fill="#192737">Zipformer</text>
+<line x1="333" y1="404" x2="345" y2="404" stroke="#a9b6c1" stroke-width="1.4"/>
+<rect x="375" y="400.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="400.5" width="2.1" height="7" rx="1.0271844660194174" fill="#788da1"/>
+<text x="555" y="410" font-size="17" fill="#39495c" text-anchor="end">69 MB</text>
+<text x="581" y="410" font-size="16" fill="#39495c">English</text>
+<path d="M752.7 404l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M828.7 404l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M908.7 404l4.5 4.5 8 -9.4" fill="none" stroke="#5169a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="445" font-size="17" fill="#192737">Kroko</text>
+<line x1="333" y1="439" x2="345" y2="439" stroke="#a9b6c1" stroke-width="1.4"/>
+<rect x="375" y="435.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="435.5" width="2" height="7" rx="1.0122977346278317" fill="#788da1"/>
+<text x="555" y="445" font-size="17" fill="#39495c" text-anchor="end">68 MB</text>
+<text x="581" y="445" font-size="16" fill="#39495c">English</text>
+<path d="M752.7 439l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M828.7 439l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M908.7 439l4.5 4.5 8 -9.4" fill="none" stroke="#5169a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="480" font-size="17" fill="#192737">Moonshine Tiny</text>
+<text x="345" y="480" font-size="17" fill="#39495c" text-anchor="end">34M</text>
+<rect x="375" y="470.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="470.5" width="1.3" height="7" rx="0.6401294498381876" fill="#788da1"/>
+<text x="555" y="480" font-size="17" fill="#39495c" text-anchor="end">43 MB</text>
+<text x="581" y="480" font-size="16" fill="#39495c">English</text>
+<path d="M752.7 474l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="830" y1="474" x2="840" y2="474" stroke="#b4bfc8" stroke-width="1.45"/>
+<line x1="910" y1="474" x2="920" y2="474" stroke="#b4bfc8" stroke-width="1.45"/>
+<text x="24" y="515" font-size="17" fill="#192737">Moonshine Small</text>
+<text x="345" y="515" font-size="17" fill="#39495c" text-anchor="end">123M</text>
+<rect x="375" y="505.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="505.5" width="4" height="7" rx="2" fill="#788da1"/>
+<text x="555" y="515" font-size="17" fill="#39495c" text-anchor="end">136 MB</text>
+<text x="581" y="515" font-size="16" fill="#39495c">English</text>
+<path d="M752.7 509l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="830" y1="509" x2="840" y2="509" stroke="#b4bfc8" stroke-width="1.45"/>
+<line x1="910" y1="509" x2="920" y2="509" stroke="#b4bfc8" stroke-width="1.45"/>
+<text x="24" y="550" font-size="17" fill="#192737">Moonshine Medium</text>
+<text x="345" y="550" font-size="17" fill="#39495c" text-anchor="end">245M</text>
+<rect x="375" y="540.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="540.5" width="7.7" height="7" rx="2" fill="#788da1"/>
+<text x="555" y="550" font-size="17" fill="#39495c" text-anchor="end">257 MB</text>
+<text x="581" y="550" font-size="16" fill="#39495c">English</text>
+<path d="M752.7 544l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="830" y1="544" x2="840" y2="544" stroke="#b4bfc8" stroke-width="1.45"/>
+<line x1="910" y1="544" x2="920" y2="544" stroke="#b4bfc8" stroke-width="1.45"/>
+<line x1="24" y1="565" x2="936" y2="565" stroke="#dee5e8" stroke-width="1"/>
+<text x="24" y="596" font-size="17" fill="#192737">Windows AI Speech</text>
+<line x1="333" y1="590" x2="345" y2="590" stroke="#a9b6c1" stroke-width="1.4"/>
+<text x="555" y="596" font-size="16" fill="#596b7c" text-anchor="end">OS-managed</text>
+<text x="581" y="596" font-size="16" fill="#39495c">English</text>
+<path d="M752.7 590l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M828.7 590l4.5 4.5 8 -9.4" fill="none" stroke="#20796e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="910" y1="590" x2="920" y2="590" stroke="#b4bfc8" stroke-width="1.45"/>
+<text x="24" y="631" font-size="17" fill="#192737">Apple Speech</text>
+<line x1="333" y1="625" x2="345" y2="625" stroke="#a9b6c1" stroke-width="1.4"/>
+<text x="555" y="631" font-size="16" fill="#596b7c" text-anchor="end">OS-managed</text>
+<text x="581" y="631" font-size="16" fill="#39495c">Apple locales</text>
+<line x1="754" y1="625" x2="764" y2="625" stroke="#b4bfc8" stroke-width="1.45"/>
+<line x1="830" y1="625" x2="840" y2="625" stroke="#b4bfc8" stroke-width="1.45"/>
+<path d="M908.7 625l4.5 4.5 8 -9.4" fill="none" stroke="#5169a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="666" font-size="17" fill="#192737">Apple Speech + Whisper</text>
+<line x1="333" y1="660" x2="345" y2="660" stroke="#a9b6c1" stroke-width="1.4"/>
+<rect x="375" y="656.5" width="92" height="7" rx="2" fill="#edf0f3"/>
+<rect x="375" y="656.5" width="92" height="7" rx="2" fill="#788da1"/>
+<text x="555" y="666" font-size="17" fill="#39495c" text-anchor="end">+ 3.09 GB</text>
+<text x="581" y="666" font-size="16" fill="#39495c">Shared locales</text>
+<line x1="754" y1="660" x2="764" y2="660" stroke="#b4bfc8" stroke-width="1.45"/>
+<line x1="830" y1="660" x2="840" y2="660" stroke="#b4bfc8" stroke-width="1.45"/>
+<path d="M908.7 660l4.5 4.5 8 -9.4" fill="none" stroke="#5169a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="24" y1="681" x2="936" y2="681" stroke="#dee5e8" stroke-width="1"/>
+<text x="24" y="714" font-size="16" fill="#596b7c">Download sizes are approximate. Apple Speech requires macOS 26 or later.</text>
+<text x="24" y="741" font-size="16" fill="#596b7c">Moonshine and Windows AI Speech are experimental. Windows AI Speech requires a non-Store build.</text>
 </g>
 </svg>

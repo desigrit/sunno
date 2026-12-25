@@ -26,74 +26,64 @@ Read about the [product decisions and model judgment](#product-decisions-and-mod
 
 ### Interview benchmarks
 
-With **Whisper large-v3**, median word lag was **575 ms** on a Quadro RTX 8000 and
-**5,495 ms** on an M1 Max, a **9.6×** difference. With **Nemotron Live**, the medians
-were just **3 ms** apart.
-Nemotron processes speech in 560 ms chunks and carries context from one chunk to the next.
+Sunno Beta ran 17 methods on Windows and 15 on macOS. Both systems replayed the same
+18 English interview excerpts and two silence checks in real time, once per method after warm-up.
 
-![Median stable word lag for ten shared methods. Whisper large-v3 matched 101 timed words on both systems. Nemotron Live took 672 ms on Windows and 675 ms on Mac, matching 96 and 97 words respectively.](docs/benchmarks/interview-comparison.svg)
+**Word latency** measures the time from the end of a spoken word to its last uninterrupted
+appearance in the captions. The chart compares the ten methods tested on both systems.
+Each median includes only matches among 101 timed reference words.
 
-Sunno Beta replayed the same 18 English interview excerpts and two silence checks in real time
-on both machines, once per method after warm-up. Word lag runs from the end of a spoken word
-until it stays in the caption. Six excerpts supplied 101 timed words. The counts show how
-many matched and contributed to each result.
+![Median word latency for ten shared methods. Whisper large-v3 matched 101 timed words on both systems. Nemotron Live took 672 ms on Windows and 675 ms on Mac, matching 96 and 97 words respectively.](docs/benchmarks/interview-comparison.svg)
 
 <details>
-<summary><strong>All 32 runs</strong> · First caption, median and p95 word lag, edits and missed reviews</summary>
+<summary>All 32 runs by platform</summary>
 
-#### Windows on the Quadro RTX 8000
+First text measures the delay from speech onset to the first caption. The line for each method
+extends from median word latency to the 95th percentile (p95). In paired methods, the first
+model supplies live captions and the second reviews completed phrases.
 
-**Whisper Turbo with TensorRT** delivered the first caption in **563 ms** and settled words
-in **284 ms** at the median. **Parakeet + Turbo** settled words in **328 ms** and withdrew
-29 words per 100 reference words, compared with 55 for Turbo with TensorRT.
+![All 17 Windows results ordered by median word latency. Distil-Whisper recorded 297 ms median latency and 683 ms at p95, matching 100 of 101 words.](docs/benchmarks/windows-runs.svg)
 
-![All 17 Windows results ordered by median word lag. Distil-Whisper recorded 297 ms median lag and 683 ms at p95, matching 100 of 101 words.](docs/benchmarks/windows-runs.svg)
+On Windows, Turbo + TensorRT had the lowest median word latency at 284 ms.
+Parakeet + Turbo recorded 328 ms with fewer revisions, withdrawing 29 words per
+100 reference words compared with 55 for Turbo + TensorRT.
 
-#### macOS on the M1 Max
+![All 15 Mac results ordered by median word latency. Parakeet Live had the lowest median at 299 ms, with 79 matched words and one missing final caption.](docs/benchmarks/mac-runs.svg)
 
-**Parakeet + Whisper** and **Nemotron + Whisper** both matched all 101 timed words.
-Parakeet had the shorter median lag (**381 vs 636 ms**), but the order reversed at the
-95th percentile (**12.43 vs 1.28 seconds**). Both had two reviews time out.
-
-![All 15 Mac results ordered by median word lag. Parakeet Live had the lowest median at 299 ms, with 79 matched words and one missing final caption.](docs/benchmarks/mac-runs.svg)
-
-In a pairing, the first model supplies live captions and the second checks completed phrases.
-The p95 mark shows the delay by which 95% of matched words had settled.
+On the M1 Max, Parakeet + Whisper and Nemotron + Whisper both matched all 101 timed words.
+Parakeet had lower median latency (381 vs 636 ms) and higher p95 latency (12.43 vs 1.28 seconds).
+Both had two review timeouts.
 
 </details>
 
-[How the benchmark works](docs/benchmarks/README.md) ·
-[All 32 results as CSV](docs/benchmarks/interview-results.csv)
+[Methodology](docs/benchmarks/README.md) · [Aggregate results (CSV)](docs/benchmarks/interview-results.csv)
 
 ### Speech models
 
-Open **Speech model** in the sidebar. The regular releases offer the models below.
-Sunno Beta tests additional engines and ways of combining them.
+The **Speech model** picker lists the options available in your build. The charts above
+include additional experimental engines available in Sunno Beta.
 
 ![Sunno model guide. Windows x64 and Apple silicon offer Whisper base through large-v3. Windows ARM64 offers base and tiny. All three support Zipformer and Kroko.](docs/benchmarks/model-guide.svg)
 
-- **For multilingual speech**, choose Whisper and set a language or use **Auto**. On Windows x64,
-  Whisper uses the CPU or an NVIDIA GPU. Native ARM64 uses ONNX Runtime GenAI. Apple silicon
-  uses WhisperKit with Core ML.
-- **For lightweight English captions**, Kroko includes capitalization and punctuation. Zipformer
-  produces lowercase text. Both stream on the CPU.
-- **For Apple Speech + Whisper**, Apple provides the live words and large-v3 checks completed
-  phrases. Choose a language both support.
+- **Multilingual Whisper** supports a fixed language or **Auto**. Windows x64 uses the CPU or an
+  NVIDIA GPU. Windows ARM64 uses ONNX Runtime GenAI. Apple silicon uses WhisperKit with Core ML.
+- **Kroko and Zipformer** stream English on the CPU. Kroko includes capitalization and
+  punctuation. Zipformer produces lowercase text.
+- **Apple Speech + Whisper** uses Apple Speech for live captions and large-v3 for corrections
+  in languages both models support.
 
-[Model specs and platform requirements in text](docs/benchmarks/README.md#model-specifications)
+[Model specifications and platform requirements](docs/benchmarks/README.md#model-specifications)
 
 ### Whisper processing time
 
 <details>
-<summary>Compare single-pass decoding on Intel, NVIDIA, Snapdragon and Apple silicon</summary>
+<summary>Single-pass decoding on Intel, NVIDIA, Snapdragon and Apple silicon</summary>
 
-A shorter decode leaves more time for the next update. Live caption delay also depends on
-when Sunno starts decoding and how often it revises a phrase.
+These tests measure a single decode. The Windows and Mac tests used different clips and
+settings, so compare models within each test. The interview benchmark above uses identical
+audio across systems.
 
 ![Single-pass Whisper results. Small took 810 ms on a Core i9, 250 ms on a Quadro RTX 8000 and 370 ms through WhisperKit on an M1 Max. Snapdragon X Elite ran base in 519 ms in Balanced mode.](docs/benchmarks/whisper-decode.svg)
-
-The Windows and Mac tests used different clips and settings. Compare models within a test.
-The interview benchmark above uses identical audio across machines.
 
 [Decode settings, memory measurements and Moonshine results](docs/benchmarks/README.md#reference-tests)
 
